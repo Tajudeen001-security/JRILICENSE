@@ -1,0 +1,85 @@
+# JRILICENSE × JagX Connect integration architecture
+
+**Status:** implementation blueprint; not an operational certification or identity exchange service.
+
+## Product decision
+
+JRILICENSE is accessed from within JagX Connect. A person signs in once with their existing JagX Connect identity. Their JagX subject identifier becomes the stable identity reference for JRILICENSE applicant records; JRILICENSE must not create a second password store.
+
+JagX Connect remains the account and session authority. JRILICENSE owns the assurance programme: applications, products, evidence, assessment records, impartial decisions, certificates, public verification entries, complaints, appeals, suspension and withdrawal history.
+
+The JRILICENSE organisation profile/account is a first-party programme identity inside JagX Connect. It must be provisioned and verified through the platform's normal account-governance process. A frontend label or an ordinary user's profile is not a substitute for creating that organisation account.
+
+## Identity and sign-in boundary
+
+### Inside JagX Connect
+
+The /jrilicense centre is a protected route. The current JagX Connect session is used to render the authenticated centre; it does not copy credentials into the JRILICENSE module.
+
+### Separate JRILICENSE origin
+
+A later separate-origin portal must use a backend-mediated, single-use handoff. Do not put a JagX access token, refresh token, password, OAuth code or user ID into a URL, QR code, analytics event or browser log.
+
+The intended exchange is:
+
+1. The signed-in JagX Connect client requests a handoff from a server endpoint using its current authenticated session.
+2. The JagX server validates the session, derives the subject from the verified JWT, checks the exact registered JRILICENSE audience and registered return URI, and creates a cryptographically random opaque code.
+3. The code is stored server-side only as a hash, with a maximum 60-second lifetime, one-time use, a fixed audience, a fixed return URI, and a browser-bound state/PKCE challenge.
+4. The browser is redirected with the opaque code and state only. It is not redirected with any session token or personal profile fields.
+5. The JRILICENSE backend exchanges the code server-to-server over TLS using authenticated service credentials. The exchange atomically consumes the code, checks expiry, audience, redirect URI, state and PKCE proof, and returns only the verified subject and minimum account claims required.
+6. JRILICENSE creates its own short-lived, revocable session cookie with HttpOnly and Secure flags and an appropriate SameSite policy. The cookie contains no JagX refresh token.
+7. The JRILICENSE session maps to the immutable JagX subject. The person can sign out of JRILICENSE without unexpectedly signing out of JagX Connect.
+
+Reject replay, expired codes, unregistered redirect URIs, open redirects, mismatched origins, missing PKCE/state, user-supplied subject IDs, and any service response that cannot be cryptographically authenticated. Rate-limit issuance and exchange; audit successful and failed exchanges without logging secrets.
+
+**Do not implement a browser-only JWT handoff.** The backend exchange is a release blocker for cross-origin automatic sign-in.
+
+## Data ownership
+
+JRILICENSE should maintain its own records, linked to the JagX subject rather than duplicating JagX authentication:
+
+- applicants: individual or organisation applicant, verified contact and JagX subject reference.
+- applicant members: applicant organisation membership and scoped permissions.
+- products: product identity, versions, intended use, markets and assessment track.
+- applications: scope, status, assigned reviewers, milestones and declared conflicts.
+- evidence items: private file metadata, digest, uploader, retention class, access log and malware-scan state.
+- test reports: independent laboratory, accreditation/competence details, methods, results, exceptions and report integrity.
+- findings: requirement, severity, evidence references, corrective action and closure decision.
+- decisions: authorised decision, decision-makers, rationale, date, scope, conditions and immutable audit reference.
+- certificates: unpredictable public ID, product and version, holder, scope, issue/expiry dates, status and signature reference.
+- audit events: append-only record of security, evidence, reviewer, decision and registry changes.
+- complaints and appeals: case, independent handler, outcome, rationale and dates.
+
+Evidence and reports are private by default. Public verification must never expose private test material, personal contact details, confidential business material or unredacted security findings.
+
+## Roles and separation of duties
+
+| Role | Permitted scope |
+|---|---|
+| Applicant / company member | Manage only applicant organisations they belong to; submit products and evidence; respond to findings |
+| Independent laboratory | Submit signed test evidence for an assigned scope; cannot decide certification |
+| Assessor / reviewer | Review assigned evidence, record findings and recommendations; cannot approve their own assessment |
+| Decision authority | Issue, refuse, condition, suspend or revoke a decision within delegated authority; cannot silently alter evidence |
+| Registry / public visitor | Read the minimum public certificate status and scope; no account required for QR verification |
+| Programme administrator | Manage programme configuration and assignments; cannot override technical findings without a logged, reviewable decision |
+
+Roles must be granted server-side. Never accept role, ownership, reviewer assignment, verification status or certificate status from client-controlled metadata or request bodies. Use least privilege, MFA for privileged operators, conflict-of-interest declarations, dual control for issuance/revocation where proportionate, and append-only audit history.
+
+## Assessment and certificate controls
+
+A payment may cover an openly published administrative or assessment fee, but it must never affect technical findings, reviewer selection, pass/fail thresholds or decision outcomes. No pay-to-pass workflow is permitted.
+
+A certificate is created only after:
+1. the applicable legal and scheme requirements are established;
+2. competent independent testing and evidence review are completed;
+3. findings are resolved or formally accepted under published decision rules;
+4. an authorised, conflict-free decision-maker records the decision; and
+5. the server signs and registers the certificate.
+
+The public QR destination should be a stable HTTPS URL with an unpredictable certificate identifier. Public status should be one of active, suspended, expired or revoked, and include only the holder, product/version, assessment scope, issuing programme, issue/expiry date and current status. A QR image or client-generated number alone is not proof of validity.
+
+## Current implementation boundary
+
+The JagX Connect web and Expo clients now expose the same read-only JRILICENSE information centre and use the signed-in JagX identity for the account display. This is an in-app entry point, not the separate-origin SSO exchange.
+
+The JRILICENSE repository remains a public framework draft. No application database, evidence vault, laboratory network, assessor console, authorised issuer, signed certificate service or live public registry is being represented as operational by this centre. The separate-origin exchange, backend records and certificate workflow remain unimplemented until a backend and deployment target are formally selected.
