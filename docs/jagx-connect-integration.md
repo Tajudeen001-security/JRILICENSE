@@ -34,6 +34,20 @@ Reject replay, expired codes, unregistered redirect URIs, open redirects, mismat
 
 **Do not implement a browser-only JWT handoff.** The backend exchange is a release blocker for cross-origin automatic sign-in.
 
+## Deployed draft API
+
+The JagX Connect Edge Function `jrilicense-api` is deployed with JWT verification enabled. It is called at `/functions/v1/jrilicense-api` using the user's existing Supabase Auth session. The function verifies the JWT again with Auth, derives the subject from that verified user, and never trusts a client-supplied user ID or role.
+
+Supported request actions are:
+- `workspace` — read only the caller's own applicant memberships, products and assessment drafts;
+- `create_applicant` — create an individual or company preparation workspace;
+- `create_product` — create a product draft for an applicant where the caller is an owner, admin or submitter;
+- `create_application` — create a draft assessment record whose track must match the product category.
+
+The function uses per-user rate limits. Current limits are 120 workspace reads, 5 applicant creations, 12 product draft creations and 8 assessment draft creations per minute. It does not offer an action to submit an application, upload evidence, change a review outcome, approve a decision or issue a certificate.
+
+The database's `jrilicense` schema is non-public, RLS is enabled and forced on its tables, and `anon`/ `authenticated` have no direct schema/table grants. A server-only service-role client performs the scoped operations after verifying the caller. The service-role key must never enter the web or native bundle.
+
 ## Data ownership
 
 JRILICENSE maintains its own records in a dedicated, non-public `jrilicense` database schema in the JagX Connect Supabase project, linked to the verified JagX subject rather than duplicating JagX authentication:
@@ -86,4 +100,4 @@ The database schema contains applicant, product, application, evidence metadata,
 
 The certificate issuance control defaults to disabled. A certificate insert requires formal programme readiness, an authorised active decision authority, a separate conflict-cleared active reviewer, verified independent laboratory evidence and no unresolved blocking findings. The readiness gate has not been enabled and no certificate is being issued by this foundation.
 
-The JRILICENSE repository remains a public framework draft. The separate-origin SSO exchange, secure evidence upload and malware scanning, lab onboarding, reviewer console, cryptographic issuer, public verification registry and operational complaints/appeals workflow remain unimplemented.
+The JRILICENSE repository remains a public framework draft. The separate-origin SSO exchange, secure evidence upload and malware scanning, lab onboarding, reviewer console, cryptographic issuer, public verification registry and operational complaints/appeals workflow remain unimplemented. The connected database records deployed migrations `20261228195201`, `20261228195241` and `20261228195659`; the certificate-issuance readiness control is currently false.
