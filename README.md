@@ -4,13 +4,17 @@ JRILICENSE is being developed as an independent, evidence-led technology assuran
 
 ## Current project status
 
-**Website release: public framework draft (Version 1.0).**
+**Public framework: Version 1.0 draft. Draft workspace backend: deployed inside JagX Connect.**
 
-This repository currently contains a static information website and browser-only preparation tools. It does **not** contain an operational certification body, an application backend, an accredited laboratory network, a reviewer portal, a signed licence issuer or a public verification registry. The site does not issue licences.
+The public JRILICENSE website remains a static information website with browser-only preparation tools. A separate, private backend foundation now exists in the JagX Connect Supabase project. Signed-in JagX Connect users can create private applicant workspaces, product drafts and assessment drafts using their existing account.
 
-Do not describe any product as JRILICENSE-certified until the programme has been formally established, its governance and assessment procedures are approved, all applicable tests have been completed, and an authorized decision-maker has issued a verifiable record.
+These are preparation records only. They are not formal application submissions and do not start a certification assessment. The platform does not yet accept evidence files or issue JRILICENSE certificates.
 
-## What the website contains
+There is no operational certification body, accredited laboratory network, production reviewer portal, authorised certificate issuer or public certificate verification registry. The certificate-issuance database control is deliberately locked to **disabled**.
+
+Do not describe any product as JRILICENSE-certified until the programme has been lawfully established, competent independent assessment has been completed, the decision rules and governance are approved, and an authorised decision-maker has issued a verifiable signed record.
+
+## What the public website contains
 
 - Public principles for human rights, privacy, safety, cybersecurity and accountability.
 - Nine technology tracks: cloud and hosting; software and platforms; mobile and connected devices; AI; robotics and industrial systems; weapons and dual-use; transport and autonomous systems; health technology; energy and critical infrastructure.
@@ -18,8 +22,22 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 - Sector-specific evidence expectations.
 - A preparation checklist stored locally in the visitor's browser.
 - An application brief downloaded locally as a text file. The brief is not submitted to JRILICENSE.
-- A clear explanation of the proposed licence lifecycle and verification safeguards.
+- A clear explanation of the proposed assurance lifecycle and verification safeguards.
 - Links to African Union, Nigerian and international legal/standards references.
+
+## JagX Connect integration
+
+JRILICENSE is available from the Discover area in the JagX Connect web and native apps. It uses the existing JagX Connect sign-in; it does not create a separate password system.
+
+The initial authenticated API and private data foundation are deployed in the JagX Connect backend. The current API supports:
+- loading the signed-in applicant workspace;
+- creating an individual or company applicant workspace;
+- creating private product drafts;
+- creating private assessment drafts.
+
+See the [JagX Connect integration architecture](docs/jagx-connect-integration.md) and the [backend status guide](https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md) for exact implementation boundaries.
+
+The separate-origin single-use SSO exchange remains a future step. A cross-origin JRILICENSE portal must not receive a JagX access or refresh token in a URL.
 
 ## Repository structure
 
@@ -29,6 +47,8 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 ├── styles.css
 ├── app.js
 ├── README.md
+├── docs/
+│   └── jagx-connect-integration.md
 └── standards/
     ├── assurance-standard.md
     └── sector-assessment-matrix.md
@@ -36,7 +56,7 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 
 ## Run locally
 
-No package manager, build step or external JavaScript framework is required.
+No package manager, build step or external JavaScript framework is required for the public information website.
 
 1. Clone or download this repository.
 2. Open `index.html` in a modern browser.
@@ -46,7 +66,7 @@ The site loads Google Fonts when internet access is available and falls back to 
 
 ## Static deployment
 
-The site is compatible with GitHub Pages, Cloudflare Pages, Vercel static hosting and ordinary HTTPS web hosting.
+The public information site is compatible with GitHub Pages, Cloudflare Pages, Vercel static hosting and ordinary HTTPS web hosting.
 
 For GitHub Pages, configure the repository's Pages setting to deploy from the `main` branch and the repository root. A custom domain should only be connected after the domain owner has configured DNS and HTTPS.
 
@@ -60,17 +80,20 @@ The framework is not legal advice. Requirements differ by country, product class
 
 The weapons and dual-use track is limited to legal eligibility, end-use due diligence, human-rights and humanitarian-risk governance, traceability, custody, safe handling governance and independent review. It deliberately does not publish instructions for weapon construction, targeting, modification, lethality or operational use. JRILICENSE cannot authorize the manufacture, possession, transfer, import, export or use of a weapon.
 
-## Before a real licensing programme can open
+## Before a formal certification programme can open
 
-The following work is required:
+The following work remains required:
 
 1. Establish the legal entity and obtain legal advice on the programme's name, liability, consumer-facing claims, privacy obligations and operating jurisdictions.
-2. Publish a controlled scheme manual with assessment scope, criteria, sampling rules, decision rules, appeals, complaints, suspension and withdrawal procedures.
+2. Publish and approve a controlled scheme manual with assessment scope, criteria, sampling rules, decision rules, appeals, complaints, suspension and withdrawal procedures.
 3. Establish an independent governance board, impartial decision panel, assessor competence requirements and conflict-of-interest controls.
 4. Select competent, appropriately accredited or legally recognized laboratories and specialist reviewers for each applicable field.
-5. Establish secure application handling, evidence retention, privacy, access control, audit trails and incident processes.
-6. Build a backend application portal, assessor workflow, signed licence issuer and public verification registry. Licence codes must never be generated or validated solely in client-side JavaScript.
-7. Complete pilot assessments, publish an annual transparency report and conduct independent oversight before making broad certification claims.
+5. Complete secure evidence intake, malware scanning, private storage, retention, privacy, access control and incident processes.
+6. Complete the reviewer and decision-authority portal, independent test-report verification and cryptographic certificate-signing service.
+7. Operate a public verification registry with suspension, expiry, revocation, complaints and appeals.
+8. Complete pilot assessments, publish a transparency report and obtain independent oversight before making broad certification claims.
+
+Certificate issuance remains disabled until all formal programme-readiness gates are independently verified and explicitly enabled.
 
 ## Reference instruments
 
@@ -78,7 +101,7 @@ The website links to authoritative sources including the African Charter on Huma
 
 These instruments have different legal status and scope. The inclusion of a reference does not imply that JRILICENSE is accredited to it or that an applicant has achieved conformity with it.
 
-## JagX Connect integration\n\nThe integration architecture, single-use sign-in handoff, data ownership, role boundaries and certificate safeguards are documented in [docs/jagx-connect-integration.md](docs/jagx-connect-integration.md). The in-app JRILICENSE information centre is read-only at this stage; it does not accept applications or issue certificates.\n\n## Contribution
+## Contribution
 
 Contributions should improve clarity, accessibility, security, legal accuracy and protection of people. Any change to assessment requirements should include a rationale, the affected technology track, evidence expectations and a version-history entry. Do not add claims of accreditation, statutory authority or live licence issuance unless they have been verified and formally approved.
 
