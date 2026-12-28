@@ -1,6 +1,6 @@
 # JRILICENSE × JagX Connect integration architecture
 
-**Status:** implementation blueprint; not an operational certification or identity exchange service.
+**Status:** JagX Connect draft-workspace backend deployed; formal certification and cross-origin SSO remain in development.
 
 ## Product decision
 
@@ -14,7 +14,7 @@ The JRILICENSE organisation profile/account is a first-party programme identity 
 
 ### Inside JagX Connect
 
-The /jrilicense centre is a protected route. The current JagX Connect session is used to render the authenticated centre; it does not copy credentials into the JRILICENSE module.
+The /jrilicense centre is a protected route in both the JagX Connect web and Expo native clients. The current JagX Connect session is used to call a JWT-protected Edge Function. The server verifies the caller with Supabase Auth and derives the stable user subject from that verified session; the client cannot choose another user ID or elevate its role.
 
 ### Separate JRILICENSE origin
 
@@ -36,7 +36,7 @@ Reject replay, expired codes, unregistered redirect URIs, open redirects, mismat
 
 ## Data ownership
 
-JRILICENSE should maintain its own records, linked to the JagX subject rather than duplicating JagX authentication:
+JRILICENSE maintains its own records in a dedicated, non-public `jrilicense` database schema in the JagX Connect Supabase project, linked to the verified JagX subject rather than duplicating JagX authentication:
 
 - applicants: individual or organisation applicant, verified contact and JagX subject reference.
 - applicant members: applicant organisation membership and scoped permissions.
@@ -80,6 +80,10 @@ The public QR destination should be a stable HTTPS URL with an unpredictable cer
 
 ## Current implementation boundary
 
-The JagX Connect web and Expo clients now expose the same read-only JRILICENSE information centre and use the signed-in JagX identity for the account display. This is an in-app entry point, not the separate-origin SSO exchange.
+The JagX Connect web and Expo clients now expose a JRILICENSE centre with an authenticated draft workspace. The deployed `jrilicense-api` Edge Function requires a valid JagX Supabase JWT, verifies the user server-side, applies per-user rate limits, and supports workspace reads plus applicant, product and assessment-draft creation. No evidence files can be uploaded and no formal application can be submitted yet.
 
-The JRILICENSE repository remains a public framework draft. No application database, evidence vault, laboratory network, assessor console, authorised issuer, signed certificate service or live public registry is being represented as operational by this centre. The separate-origin exchange, backend records and certificate workflow remain unimplemented until a backend and deployment target are formally selected.
+The database schema contains applicant, product, application, evidence metadata, laboratory, test report, assessor assignment, finding, decision, certificate, complaints, appeals, handoff and audit records. Every table has RLS enabled and forced. `anon` and `authenticated` have no schema usage or direct table access; only server-side service-role workflows can operate the records. Existing JagX users, profiles and previous certificate systems were not migrated or rewritten.
+
+The certificate issuance control defaults to disabled. A certificate insert requires formal programme readiness, an authorised active decision authority, a separate conflict-cleared active reviewer, verified independent laboratory evidence and no unresolved blocking findings. The readiness gate has not been enabled and no certificate is being issued by this foundation.
+
+The JRILICENSE repository remains a public framework draft. The separate-origin SSO exchange, secure evidence upload and malware scanning, lab onboarding, reviewer console, cryptographic issuer, public verification registry and operational complaints/appeals workflow remain unimplemented.
