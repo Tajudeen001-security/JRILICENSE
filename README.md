@@ -78,7 +78,7 @@ The website links to authoritative sources including the African Charter on Huma
 
 These instruments have different legal status and scope. The inclusion of a reference does not imply that JRILICENSE is accredited to it or that an applicant has achieved conformity with it.
 
-## Contribution
+## JagX Connect integration\n\nThe integration architecture, single-use sign-in handoff, data ownership, role boundaries and certificate safeguards are documented in [docs/jagx-connect-integration.md](docs/jagx-connect-integration.md). The in-app JRILICENSE information centre is read-only at this stage; it does not accept applications or issue certificates.\n\n## Contribution
 
 Contributions should improve clarity, accessibility, security, legal accuracy and protection of people. Any change to assessment requirements should include a rationale, the affected technology track, evidence expectations and a version-history entry. Do not add claims of accreditation, statutory authority or live licence issuance unless they have been verified and formally approved.
 
