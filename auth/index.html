@@ -67,21 +67,20 @@
     </section>
     <section class="card" aria-live="polite">
       <div id="signin-panel">
-        <h2>Sign in to JRILICENSE</h2>
-        <p class="card-intro">Use your existing JagX Connect account credentials.</p>
-        <form id="signin-form">
-          <label for="email">JagX Connect email</label>
-          <input id="email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com">
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="Your JagX Connect password">
-          <button id="signin-button" type="submit">Continue securely <span aria-hidden="true">&nbsp;↗</span></button>
-        </form>
+        <h2>Continue with JagX Connect</h2>
+        <p class="card-intro">JRILICENSE does not create a separate account. Authenticate with your existing JagX Connect account, or register there first.</p>
+        <div class="provider">
+          <small>YOUR IDENTITY PROVIDER</small>
+          <strong>JagX Connect</strong>
+          <span style="display:block;color:#aebbc3;font-size:11px;margin-top:3px">One account · one verified identity · private JRILICENSE workspace</span>
+        </div>
+        <button id="connect-button" type="button">Continue securely with JagX Connect ↗</button>
         <div id="signin-message" class="message" role="status"></div>
         <div class="links">
-          <a id="forgot-link" href="#">Forgot password?</a>
-          <a href="https://www.jagx-buddy-connect.name.ng/auth" target="_blank" rel="noopener noreferrer">Create JagX account ↗</a>
+          <a href="https://www.jagx-buddy-connect.name.ng/auth" target="_blank" rel="noopener noreferrer">Open JagX Connect sign-in</a>
+          <a href="../agents/">About JRILICENSE</a>
         </div>
-        <p class="foot">No standalone JRILICENSE account is created here.</p>
+        <p class="foot">New account registration, Google sign-in, email sign-in and password recovery all remain under JagX Connect.</p>
       </div>
 
       <div id="connected-panel" class="hidden">
@@ -116,20 +115,20 @@
     <span><a href="../">Public framework</a> · <a href="https://www.jagx-buddy-connect.name.ng/" target="_blank" rel="noopener noreferrer">JagX Connect</a></span>
   </footer>
 </div>
-<script type="module">
-  import { createClient } from "https://esm.sh/@supabase/supabase-js@2.117.3";
-
-  const SUPABASE_URL = "https://fwjxhozxlucaywpavznu.supabase.co";
-  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Ie9YorA78Xkqv5GRK6or6A_22LUAaTz";
+<script>
+(() => {
+  "use strict";
+  const API_URL = "https://fwjxhozxlucaywpavznu.supabase.co/functions/v1/jrilicense-api";
+  const API_KEY = "sb_publishable_Ie9YorA78Xkqv5GRK6or6A_22LUAaTz";
   const JAGX_AUTH_URL = "https://www.jagx-buddy-connect.name.ng/auth";
-  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" }
-  });
+  const HANDOFF_REDIRECT = "https://jrilicense-intelligence.vercel.app/auth/callback/";
+  const HANDOFF_AUDIENCE = "jrilicense";
+  const PENDING_KEY = "jrilicense_pending_sso";
+  const SESSION_KEY = "jrilicense_portal_session";
 
   const signinPanel = document.getElementById("signin-panel");
   const connectedPanel = document.getElementById("connected-panel");
-  const signinForm = document.getElementById("signin-form");
-  const signinButton = document.getElementById("signin-button");
+  const connectButton = document.getElementById("connect-button");
   const signinMessage = document.getElementById("signin-message");
   const workspaceMessage = document.getElementById("workspace-message");
 
@@ -141,114 +140,154 @@
     target.textContent = "";
     target.className = "message";
   }
-  function setBusy(busy) {
-    signinButton.disabled = busy;
-    signinButton.textContent = busy ? "Checking your JagX account…" : "Continue securely ↗";
+  function readSession() {
+    try {
+      const value = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+      if (!value || typeof value.token !== "string" || !value.token.startsWith("jris_") ||
+          !value.expires_at || Date.parse(value.expires_at) <= Date.now()) return null;
+      return value;
+    } catch {
+      return null;
+    }
   }
-  function showSignedIn(email) {
+  function removeSession() {
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+  function showSignedIn(label) {
     signinPanel.classList.add("hidden");
     connectedPanel.classList.remove("hidden");
-    document.getElementById("signed-in-as").textContent = email || "JagX Connect account";
+    document.getElementById("signed-in-as").textContent = label || "JagX Connect verified account";
   }
   function showSignedOut() {
     connectedPanel.classList.add("hidden");
     signinPanel.classList.remove("hidden");
+  }
+  function random43() {
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    let binary = "";
+    for (const value of bytes) binary += String.fromCharCode(value);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+  async function makeChallenge(verifier) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+    let binary = "";
+    for (const value of new Uint8Array(digest)) binary += String.fromCharCode(value);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  async function beginJagXSignIn() {
+    connectButton.disabled = true;
+    connectButton.textContent = "Preparing secure sign-in…";
+    clearMessage(signinMessage);
+    try {
+      const state = random43();
+      const verifier = random43();
+      const challenge = await makeChallenge(verifier);
+      sessionStorage.setItem(PENDING_KEY, JSON.stringify({
+        state,
+        code_verifier: verifier,
+        created_at: Date.now()
+      }));
+      const target = new URL(JAGX_AUTH_URL);
+      target.searchParams.set("jrilicense_return", HANDOFF_REDIRECT);
+      target.searchParams.set("jrilicense_audience", HANDOFF_AUDIENCE);
+      target.searchParams.set("jrilicense_state", state);
+      target.searchParams.set("jrilicense_challenge", challenge);
+      window.location.assign(target.toString());
+    } catch (error) {
+      connectButton.disabled = false;
+      connectButton.textContent = "Continue securely with JagX Connect ↗";
+      showMessage(signinMessage, error instanceof Error ? error.message : "Could not start JagX Connect sign-in.", "error");
+    }
+  }
+
+  async function portalRequest(action) {
+    const session = readSession();
+    if (!session) throw new Error("Your JRILICENSE session has expired. Sign in again with JagX Connect.");
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": API_KEY,
+        "Authorization": "Bearer " + session.token
+      },
+      cache: "no-store",
+      referrerPolicy: "no-referrer",
+      body: JSON.stringify({ action })
+    });
+    const payload = await response.json().catch(() => null);
+    if (response.status === 401) {
+      removeSession();
+      throw new Error("Your JRILICENSE session expired or was revoked. Sign in again with JagX Connect.");
+    }
+    if (!response.ok || !payload?.ok || !("data" in payload)) {
+      throw new Error(payload?.error || "The JRILICENSE service could not complete the request.");
+    }
+    return payload.data;
   }
 
   async function loadWorkspace() {
     document.getElementById("refresh-button").disabled = true;
     showMessage(workspaceMessage, "Checking your private JRILICENSE workspace…", "info");
     try {
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData?.user) throw new Error("Your JagX Connect session has expired. Please sign in again.");
-
-      const [integrationResult, workspaceResult] = await Promise.all([
-        supabase.functions.invoke("jrilicense-api", { body: { action: "integration_status" } }),
-        supabase.functions.invoke("jrilicense-api", { body: { action: "workspace" } })
+      const [integration, workspace] = await Promise.all([
+        portalRequest("integration_status"),
+        portalRequest("workspace")
       ]);
-      if (integrationResult.error) throw new Error(integrationResult.error.message || "JagX Connect integration could not be checked.");
-      if (!integrationResult.data?.ok || !integrationResult.data?.data) throw new Error(integrationResult.data?.error || "Official JagX Connect integration is unavailable.");
-      if (workspaceResult.error) throw new Error(workspaceResult.error.message || "Your JRILICENSE workspace could not be loaded.");
-      if (!workspaceResult.data?.ok || !workspaceResult.data?.data) throw new Error(workspaceResult.data?.error || "Your JRILICENSE workspace could not be loaded.");
-
-      const integration = integrationResult.data.data;
-      const workspace = workspaceResult.data.data;
-      if (!Array.isArray(workspace.applicants) || !Array.isArray(workspace.products) || !Array.isArray(workspace.applications)) {
-        throw new Error("The JRILICENSE API returned an incomplete workspace. Please refresh and try again.");
+      if (!integration || integration.status !== "active" ||
+          integration.auth_mode !== "shared_supabase_user_jwt" ||
+          integration.business_registration_status !== "approved" ||
+          integration.programme_authority !== false) {
+        throw new Error("The official JagX Connect business integration did not pass its verification check.");
       }
-      if (integration.auth_mode !== "shared_supabase_user_jwt" || integration.status !== "active" || integration.business_registration_status !== "approved" || integration.programme_authority !== false) {
-        throw new Error("The integration configuration did not pass its security check.");
+      if (!workspace || !Array.isArray(workspace.applicants) ||
+          !Array.isArray(workspace.products) || !Array.isArray(workspace.applications)) {
+        throw new Error("The JRILICENSE API returned an incomplete workspace.");
       }
-
       document.getElementById("provider-name").textContent = integration.provider_name;
-      document.getElementById("provider-entity").textContent = integration.legal_entity_name + " · approved JagX business registration";
+      document.getElementById("provider-entity").textContent = integration.legal_entity_name + " · approved business registration";
       document.getElementById("applicant-count").textContent = String(workspace.applicants.length);
       document.getElementById("product-count").textContent = String(workspace.products.length);
       document.getElementById("application-count").textContent = String(workspace.applications.length);
-      showMessage(workspaceMessage, "Authenticated by JagX Connect. Your private JRILICENSE draft workspace is connected.", "success");
+      const session = readSession();
+      if (session) {
+        const expiry = new Date(session.expires_at);
+        showMessage(workspaceMessage, "Authenticated by JagX Connect. Your private JRILICENSE session expires at " + expiry.toLocaleTimeString() + ".", "success");
+      }
     } catch (error) {
       showMessage(workspaceMessage, error instanceof Error ? error.message : "Could not load the JRILICENSE workspace.", "error");
+      if (!readSession()) {
+        removeSession();
+        showSignedOut();
+      }
     } finally {
       document.getElementById("refresh-button").disabled = false;
     }
   }
 
-  signinForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    clearMessage(signinMessage);
-    setBusy(true);
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-    try {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      if (!data?.user) throw new Error("JagX Connect could not verify this account.");
-      showSignedIn(data.user.email);
-      await loadWorkspace();
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "Sign-in failed.";
-      showMessage(signinMessage, message, "error");
-    } finally {
-      setBusy(false);
-    }
-  });
-
-  document.getElementById("forgot-link").addEventListener("click", async (event) => {
-    event.preventDefault();
-    const email = document.getElementById("email").value.trim();
-    if (!email) {
-      showMessage(signinMessage, "Enter your JagX Connect email first, then choose Forgot password again.", "info");
-      document.getElementById("email").focus();
-      return;
-    }
-    showMessage(signinMessage, "Sending password recovery through JagX Connect…", "info");
-    try {
-      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: JAGX_AUTH_URL });
-      if (error) throw error;
-      showMessage(signinMessage, "Recovery instructions have been sent. Complete the password reset on the official JagX Connect page, then return here to sign in.", "success");
-    } catch (error) {
-      showMessage(signinMessage, error instanceof Error ? error.message : "Password recovery could not be started.", "error");
-    }
-  });
-
+  connectButton.addEventListener("click", () => void beginJagXSignIn());
   document.getElementById("refresh-button").addEventListener("click", () => void loadWorkspace());
   document.getElementById("signout-button").addEventListener("click", async () => {
-    await supabase.auth.signOut();
+    try {
+      await portalRequest("revoke_session");
+    } catch {
+      // Clear the browser copy even when the network is unavailable.
+    }
+    removeSession();
     showSignedOut();
     clearMessage(signinMessage);
+    showMessage(signinMessage, "You have signed out of this JRILICENSE portal session.", "success");
   });
 
-  const { data: sessionData } = await supabase.auth.getSession();
-  if (sessionData.session) {
-    const { data: userData, error } = await supabase.auth.getUser();
-    if (!error && userData?.user) {
-      showSignedIn(userData.user.email);
-      await loadWorkspace();
-    } else {
-      await supabase.auth.signOut();
-      showSignedOut();
-    }
+  const session = readSession();
+  if (session) {
+    showSignedIn("JagX Connect verified account");
+    void loadWorkspace();
+  } else {
+    removeSession();
+    showSignedOut();
   }
+})();
 </script>
 </body>
 </html>
