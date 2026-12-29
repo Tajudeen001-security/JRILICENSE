@@ -6,4 +6,6 @@
   <url>
     <loc>https://jrilicense-intelligence.vercel.app/agents/</loc>
   </url>
+  <url><loc>https://jrilicense-intelligence.vercel.app/agents/registry.html</loc></url>
+  <url><loc>https://jrilicense-intelligence.vercel.app/agents/registry.json</loc></url>
 </urlset>
