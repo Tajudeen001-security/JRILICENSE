@@ -71,10 +71,13 @@
         created_at: Date.now()
       }));
       const target = new URL(JAGX_AUTH_URL);
-      target.searchParams.set("jrilicense_return", HANDOFF_REDIRECT);
-      target.searchParams.set("jrilicense_audience", HANDOFF_AUDIENCE);
-      target.searchParams.set("jrilicense_state", state);
-      target.searchParams.set("jrilicense_challenge", challenge);
+      // A URL fragment is not sent to the JagX HTTP server or its access logs.
+      target.hash = new URLSearchParams({
+        jrilicense_return: HANDOFF_REDIRECT,
+        jrilicense_audience: HANDOFF_AUDIENCE,
+        jrilicense_state: state,
+        jrilicense_challenge: challenge
+      }).toString();
       window.location.assign(target.toString());
     } catch (error) {
       connectButton.disabled = false;
