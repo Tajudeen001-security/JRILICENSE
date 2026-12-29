@@ -1,6 +1,6 @@
 # JRILICENSE × JagX Connect integration architecture
 
-**Status:** JagX Connect draft-workspace backend deployed; formal certification and cross-origin SSO remain in development.
+**Status:** JagX Connect draft-workspace backend and single-use PKCE SSO API deployed; the static JRILICENSE sign-in/callback UI is committed but still needs production hosting deployment and browser end-to-end validation.
 
 ## Product decision
 
@@ -16,23 +16,25 @@ The JRILICENSE organisation profile/account is a first-party programme identity 
 
 The /jrilicense centre is a protected route in both the JagX Connect web and Expo native clients. The current JagX Connect session is used to call a JWT-protected Edge Function. The server verifies the caller with Supabase Auth and derives the stable user subject from that verified session; the client cannot choose another user ID or elevate its role.
 
-### Separate JRILICENSE origin
+### Separate JRILICENSE origin — implemented in source and API
 
-A later separate-origin portal must use a backend-mediated, single-use handoff. Do not put a JagX access token, refresh token, password, OAuth code or user ID into a URL, QR code, analytics event or browser log.
+The JRILICENSE sign-in page is the relying party. It creates a random state value and PKCE verifier in the JRILICENSE tab's session storage, then sends the browser to the official JagX Connect sign-in route with the fixed JRILICENSE callback URI, audience, state and S256 challenge. New accounts and all credential providers remain on JagX Connect.
 
-The intended exchange is:
+After the JagX Auth page verifies the user through the existing Supabase Auth project, it asks the server to issue a one-use handoff. The server derives the subject from the verified JagX JWT; the browser cannot choose a user ID or role.
 
-1. The signed-in JagX Connect client requests a handoff from a server endpoint using its current authenticated session.
-2. The JagX server validates the session, derives the subject from the verified JWT, checks the exact registered JRILICENSE audience and registered return URI, and creates a cryptographically random opaque code.
-3. The code is stored server-side only as a hash, with a maximum 60-second lifetime, one-time use, a fixed audience, a fixed return URI, and a browser-bound state/PKCE challenge.
-4. The browser is redirected with the opaque code and state only. It is not redirected with any session token or personal profile fields.
-5. The JRILICENSE backend exchanges the code server-to-server over TLS using authenticated service credentials. The exchange atomically consumes the code, checks expiry, audience, redirect URI, state and PKCE proof, and returns only the verified subject and minimum account claims required.
-6. JRILICENSE creates its own short-lived, revocable session cookie with HttpOnly and Secure flags and an appropriate SameSite policy. The cookie contains no JagX refresh token.
-7. The JRILICENSE session maps to the immutable JagX subject. The person can sign out of JRILICENSE without unexpectedly signing out of JagX Connect.
+The exchange is:
 
-Reject replay, expired codes, unregistered redirect URIs, open redirects, mismatched origins, missing PKCE/state, user-supplied subject IDs, and any service response that cannot be cryptographically authenticated. Rate-limit issuance and exchange; audit successful and failed exchanges without logging secrets.
+1. JRILICENSE creates a 32-byte random state and 32-byte PKCE verifier, retaining them only in the JRILICENSE tab's session storage. It sends the S256 challenge, exact callback URI and fixed audience to JagX Connect.
+2. The JagX Auth page stores the pending transaction in its own session storage. After successful email/password, Google or verified sign-up authentication, it calls the JWT-validated API action `create_handoff`.
+3. The API generates a 256-bit opaque handoff code. Only its SHA-256 hash is stored in `jrilicense.identity_handoff_codes`; the code expires after 60 seconds and is bound to audience `jrilicense`, the single registered HTTPS callback, a state hash and the PKCE challenge.
+4. The browser returns to the JRILICENSE callback with the opaque one-time code and state only. The callback removes the query string from browser history immediately and POSTs the code, state and verifier to the exchange action. No JagX access token, refresh token, password, user ID or long-lived API secret is placed in the URL.
+5. The Edge Function verifies the exact JRILICENSE origin, audience and callback, hashes the code and state, recomputes the PKCE challenge, and calls a service-only database RPC. The RPC locks and atomically consumes the code, rejects replay/expiry/mismatch, re-checks the approved JagX business registration, and creates a 15-minute JRILICENSE-only session.
+6. The raw opaque portal token is returned once in the exchange response. The browser keeps it in tab-scoped `sessionStorage`; the database stores only its SHA-256 hash. This is not an HttpOnly cookie, so it is intentionally short-lived and scoped only to JRILICENSE API actions. A stricter HttpOnly-cookie portal would require same-origin server hosting/proxying.
+7. Each later portal API call validates the portal token against the private session table and checks the action-specific scopes. Sign-out revokes the database session and clears the browser copy. JagX Connect's own Supabase session is not signed out.
 
-**Do not implement a browser-only JWT handoff.** The backend exchange is a release blocker for cross-origin automatic sign-in.
+The registered callback URI is exactly `https://jrilicense-intelligence.vercel.app/auth/callback/`. Other redirect URIs and audiences are rejected. The private handoff and portal-session tables have RLS enabled and forced; their RPCs are executable only by `service_role`.
+
+The Edge Function gateway has `verify_jwt=false` so the code-exchange action can be reached without a pre-existing session. This does **not** mean protected API actions are anonymous: every normal request is manually re-validated by Supabase Auth `getUser()` or by the server-side portal-session validator before any action runs. The service-role key remains inside the Edge Function.
 
 ## Deployed draft API
 
