@@ -1,0 +1,15 @@
+---
+description: JRILICENSE brand, frontend architecture, accessibility and content-integrity rules
+alwaysApply: true
+---
+
+Read `README.md`, `DESIGN.md` and `AGENTS.md` before substantial website changes.
+
+- Preserve the existing static HTML, CSS and vanilla JavaScript architecture. Do not introduce React, Next.js, Tailwind, Framer Motion, Three.js, npm packages or build tooling without a concrete need and explicit approval.
+- Follow `DESIGN.md`: dark graphite foundation, warm-white type, restrained lime accent, Manrope/DM Mono typography, editorial hierarchy, precise grids and purposeful whitespace.
+- Keep the design institutional, credible, modern and African-context aware; avoid generic AI-template layouts and excessive glass, glow, gradients or card grids.
+- Make pages responsive, keyboard accessible, high-contrast and respectful of `prefers-reduced-motion`.
+- Preserve real programme status, legal/security language and the limitations documented in `README.md`. Preparation drafts are not formal submissions or certifications.
+- Never invent accreditations, partners, testimonials, statistics, official status or certificate functionality.
+- Treat Refero, Scrolltide, Scroll Shaders, CTA.gallery and Footer.design as reference libraries, not installed dependencies. Do not use paid or proprietary code/assets without verified access and a compatible licence.
+- Inspect the existing implementation first, make focused changes, preserve working features and test what changed. Report only checks actually completed.
