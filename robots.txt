@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-# Add a canonical sitemap URL after the production domain is assigned.
+Sitemap: https://jrilicense.vercel.app/sitemap.xml
