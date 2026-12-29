@@ -272,3 +272,31 @@ h2{font-size:clamp(35px,4.3vw,54px);letter-spacing:-.06em;line-height:1.1;margin
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+
+/* 2027 African builder and AI governance code */
+.builder-code{background:linear-gradient(180deg,#101820 0%,#0b1015 100%)}
+.builder-banner{display:grid;grid-template-columns:1fr 145px;gap:24px;align-items:center;border:1px solid rgba(214,180,119,.32);background:#121a20;border-radius:18px;padding:28px;margin:0 0 20px}
+.builder-kicker{font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.15em;color:#d6b477}
+.builder-banner h3{font-size:clamp(22px,3vw,31px);line-height:1.15;margin:13px 0 8px;color:#f1f3f4}
+.builder-banner p{max-width:700px;color:#aebdc4;font-size:13px;line-height:1.8}
+.builder-status{display:grid;place-items:center;align-content:center;gap:3px;width:116px;height:116px;border:1px solid rgba(214,180,119,.45);border-radius:50%;color:#d6b477;font:500 10px "DM Mono",monospace;text-align:center;letter-spacing:.12em}
+.builder-status strong{font:800 30px Manrope,sans-serif;color:#f4d39a}
+.builder-status small{font:9px "DM Mono",monospace;color:#869ba5;margin-top:2px}
+.builder-rule-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.builder-rule{border:1px solid #2b3941;border-radius:13px;padding:20px;background:#101820;min-height:188px}
+.builder-rule>span{font:500 10px "DM Mono",monospace;color:#d6b477;letter-spacing:.13em}
+.builder-rule h3{font-size:17px;color:#eef2f3;margin:12px 0 7px}
+.builder-rule p{font-size:12px;line-height:1.75;color:#9fb0b8}
+.ai-rules-panel{border:1px solid #33424a;border-radius:18px;padding:26px;background:#0e151b}
+.ai-rules-heading h3{font-size:25px;color:#f3f5f5;margin:10px 0}
+.ai-rules-heading p{color:#9fb0b8;font-size:13px}
+.ai-rules-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px;margin-top:16px}
+.ai-rules-list article{display:grid;grid-template-columns:34px 1fr;gap:12px;border-top:1px solid #29363e;padding:16px 0}
+.ai-rules-list article>b{font:500 11px "DM Mono",monospace;color:#d6b477;padding-top:2px}
+.ai-rules-list strong{font-size:13px;color:#e6ecee}
+.ai-rules-list p{margin:5px 0 0;font-size:11px;line-height:1.7;color:#9eafb7}
+.builder-links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 0}
+.builder-disclaimer{margin:18px 0 0;font-size:11px;color:#8799a2;line-height:1.8}
+@media(max-width:760px){.builder-rule-grid{grid-template-columns:1fr 1fr}.ai-rules-list{grid-template-columns:1fr}.builder-banner{grid-template-columns:1fr 90px;padding:20px;gap:8px}.builder-status{width:82px;height:82px;font-size:8px}.builder-status strong{font-size:23px}}
+@media(max-width:480px){.builder-rule-grid{grid-template-columns:1fr}.builder-banner{grid-template-columns:1fr}.builder-status{width:auto;height:auto;border-radius:9px;padding:9px 12px;display:inline-grid;justify-self:start;grid-template-columns:auto auto auto;gap:8px}.builder-status small{margin:0}}
