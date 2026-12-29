@@ -24,6 +24,8 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 - An application brief downloaded locally as a text file. The brief is not submitted to JRILICENSE.
 - A clear explanation of the proposed assurance lifecycle and verification safeguards.
 - A public AI-agent discovery page at `/agents/`, structured status data at `/agents.json`, an `llms.txt` summary and crawler permissions in `/robots.txt`.
+- A `/auth/` page that signs existing users into the same JagX Connect Supabase Auth project; new account registration stays on the official JagX Connect sign-up page.
+- A documented, JWT-protected API at `docs/api-integration.md`; the Edge Function is hosted in the existing JagX Connect Supabase project, not a second JRILICENSE backend.
 - The 2027 African Technology Builders Code (JRI-ABC-2027) and AI Governance and Agent Safety Standard (JRI-AI-2027), both version 0.1 consultation drafts.
 - Links to African Union, Nigerian and international legal/standards references.
 
