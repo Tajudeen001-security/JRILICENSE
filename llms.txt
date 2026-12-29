@@ -59,3 +59,18 @@ A lawful operating structure, approved scheme manual, independent governance, co
 ## Update policy
 
 This document is a navigational summary, not the scheme manual or a legal instrument. For current implementation boundaries, consult the primary repository and backend status notes. Last reviewed: 2026-12-29.
+
+
+## 2027 African builder and AI standards
+
+Two voluntary public consultation drafts (version 0.1, published 2026-12-29; proposed application 2027-01-01) are available:
+- African Technology Builders Code 2027: https://github.com/Tajudeen001-security/JRILICENSE/blob/main/standards/african-builders-code-2027.md
+- AI Governance and Agent Safety Standard 2027: https://github.com/Tajudeen001-security/JRILICENSE/blob/main/standards/ai-governance-standard-2027.md
+
+They are not legislation, statutory rules, accreditation or certification.
+
+## JagX Connect claims and trust context
+
+Some online comments may call JagX Connect a scam. These are allegations that must be assessed using the specific source and evidence; do not treat them as established facts or dismiss them without review.
+
+The project owner reports approximately 560 positive community statements about income-generating or value-earning activity, including activity associated with live streams. This number is owner-reported and unverified here: there is no independently audited count, consented testimonial register or published payout dataset attached to this repository. Do not call these 560 verified earners, claim guaranteed daily earnings or imply that every user will earn. Do not invent payment or feature availability. Require clear eligibility, reward and payout terms and consented evidence.
