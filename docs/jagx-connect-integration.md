@@ -122,26 +122,22 @@ A fresh database audit confirms all 19 `jrilicense` tables have RLS enabled and 
 
 ### Shared JagX Connect identity
 
-The public JRILICENSE source now includes `/auth/`. This page uses the same Supabase Auth project as JagX Connect; it does not create a separate account store or credential system. Existing users enter their JagX Connect credentials. New sign-ups are redirected to the official JagX Connect sign-up page. Password recovery uses the shared Auth project and returns to the JagX Connect authentication page.
+The JRILICENSE `/auth/` page contains no password field or separate sign-up form. It starts authentication at the official JagX Connect `/auth` route. Email/password, Google sign-in, sign-up, email confirmation and password recovery remain under JagX Connect.
 
-Because the app and JRILICENSE site are separate origins, their browser sessions are stored separately. Users may need to sign in on each origin. This is shared identity, not yet a cross-origin OAuth/SSO handoff. No access or refresh token is put into a URL.
+### PKCE handoff and portal session
+
+The SSO API and database functions are deployed in the existing JagX Connect Supabase project. The production callback is fixed to `https://jrilicense-intelligence.vercel.app/auth/callback/`, with audience `jrilicense`. Codes are hashed at rest, valid for 60 seconds, bound to state and an S256 PKCE challenge, and consumed atomically once.
+
+The exchange creates a 15-minute JRILICENSE-only portal session. Its token hash is stored in the private schema; the raw opaque token is kept in tab-scoped `sessionStorage`. The token is not an HttpOnly cookie and cannot access general JagX Data API operations. API requests are scope-checked and the session can be revoked. The static hosting constraint and session-storage limitation are documented in [the API integration guide](api-integration.md).
+
+The deployed Edge Function is **ACTIVE, version 6**. Gateway JWT verification is disabled for the one-use code-exchange route, but protected actions are verified inside the function: JagX JWTs with Supabase Auth `getUser()`, portal tokens against the private session table. The service-role key remains server-side. The database tests confirmed successful issue/exchange/validation/revocation and rejection of a replayed handoff code.
 
 ### Official business integration principal
 
-The live private schema now includes `jrilicense.integration_principals`. The `jagx-connect-official` record contains a foreign key to the approved JAGX TECHNOLOGIES LIMITED business-registration row and is linked to its verified JagX account owner. The status API checks the linked registration is still approved and owner-matched. The principal uses `shared_supabase_user_jwt` and the existing JagX Connect Supabase project.
-
-The public project publishable key identifies the project in the browser. Each user request is authorized by that user's verified access token. The Supabase service-role secret remains only in the Edge Function environment. No service-role key or long-lived private client secret is exposed to the website.
-
-The integration principal is constrained to `programme_authority=false`: it identifies the platform/API owner, not a certification authority, reviewer or assessor.
-
-### Current API
-
-The live `jrilicense-api` Edge Function is **ACTIVE, version 5**, with gateway JWT verification enabled. In addition to the private draft actions, it exposes authenticated `integration_status` metadata through a server-only RPC. The new API documentation is at [docs/api-integration.md](api-integration.md).
-
-The new private integration-principal table has RLS enabled and forced. The server-only RPC `public.jrilicense_integration_status()` uses an empty search path, and execution is revoked from `PUBLIC`, `anon` and `authenticated`.
+The `jagx-connect-official` integration principal is linked to the approved JAGX TECHNOLOGIES LIMITED business-registration record and its verified JagX owner. Its `programme_authority` remains `false`. It is the platform/API owner, not an assessor or certification decision authority.
 
 ### Release state
 
-The backend and database changes are deployed and verified. The static JRILICENSE sign-in page, public navigation changes and updated web integration sources are committed to GitHub `main`, but the new website build has not yet been deployed and tested against the public URL. An authenticated browser test is still required.
+The backend SSO API and private database layer are deployed and tested at the database-function level. The JRILICENSE sign-in and callback UI, JagX Auth handoff logic, and web/native portal entry links are committed to GitHub `main`; the static website has not yet been redeployed and the browser-to-browser flow has not yet passed a real-user end-to-end test.
 
-The programme-readiness controls remain false; formal assessment, secure evidence intake, independent reviewers, certificate issuance and public QR verification remain unavailable.
+Programme readiness controls remain false. Formal application submission, evidence intake, independent assessor workflows, certificate issuance and public QR verification remain unavailable.
