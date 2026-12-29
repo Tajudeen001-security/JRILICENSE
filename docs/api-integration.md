@@ -46,6 +46,7 @@ The publishable key identifies the Supabase project; it is not a user permission
 |---|---|---:|
 | `workspace` | Read the signed-in user's private applicant memberships, product drafts and assessment drafts. | 120/min |
 | `integration_status` | Read non-secret metadata about the active official JagX Connect integration. | 60/min |
+| `create_handoff` | Create a 60-second one-use SSO code from a verified JagX Connect user session. | 3/min |
 | `create_applicant` | Create a private applicant preparation workspace. | 5/min |
 | `create_product` | Create a private product draft for a permitted applicant member. | 12/min |
 | `create_application` | Create a private assessment draft; the selected track must match the product category. | 8/min |
@@ -63,6 +64,18 @@ const { applicants, products, applications } = data.data;
 ```
 
 The Supabase client adds the publishable project key and the current user's access token. Do not hardcode a user ID, role, applicant ownership, assessor role or decision authority in the client.
+
+
+
+## Cross-origin single-use SSO
+
+The browser portal uses the same JagX Connect identity system but does not share a browser bearer token across origins. The JRILICENSE page starts PKCE at the destination origin, sends only state and the S256 challenge to JagX Connect, and returns with an opaque one-time handoff code. The code is bound to the exact callback URI `https://jrilicense-intelligence.vercel.app/auth/callback/`, audience `jrilicense`, hashed state and PKCE challenge. It expires after 60 seconds and can be consumed once.
+
+The exchange request is made from the JRILICENSE origin without an existing user JWT. The Edge Function validates the exact origin and request fields, recomputes the state/PKCE hashes, and invokes an atomic service-role RPC. A successful exchange creates a 15-minute, JRILICENSE-only portal session. The browser stores the opaque token in tab-scoped `sessionStorage`; only its SHA-256 hash is stored server-side. Session scopes limit it to identity verification, workspace read and draft creation. The `revoke_session` action invalidates it server-side.
+
+Because the exchange endpoint must accept the no-JWT code exchange, the Edge Function gateway setting is `verify_jwt=false`. Every other API request is still authenticated inside the function: normal JagX JWTs are checked with Supabase Auth `getUser()`, while portal-only tokens are checked against the private `jrilicense.portal_sessions` table. No request is allowed to rely on a client-supplied user ID or role. The service-role credential remains server-side.
+
+The 15-minute portal token is not an HttpOnly cookie. It is deliberately short-lived and cannot access the general JagX Data API. A future HttpOnly-cookie design would require a same-origin server endpoint/proxy on the JRILICENSE web host.
 
 ## Official JagX Connect integration principal
 
