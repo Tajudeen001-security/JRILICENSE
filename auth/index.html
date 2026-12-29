@@ -176,12 +176,12 @@
       if (!Array.isArray(workspace.applicants) || !Array.isArray(workspace.products) || !Array.isArray(workspace.applications)) {
         throw new Error("The JRILICENSE API returned an incomplete workspace. Please refresh and try again.");
       }
-      if (integration.auth_mode !== "shared_supabase_user_jwt" || integration.programme_authority !== false) {
+      if (integration.auth_mode !== "shared_supabase_user_jwt" || integration.status !== "active" || integration.business_registration_status !== "approved" || integration.programme_authority !== false) {
         throw new Error("The integration configuration did not pass its security check.");
       }
 
       document.getElementById("provider-name").textContent = integration.provider_name;
-      document.getElementById("provider-entity").textContent = integration.legal_entity_name + " · same JagX Connect identity";
+      document.getElementById("provider-entity").textContent = integration.legal_entity_name + " · approved JagX business registration";
       document.getElementById("applicant-count").textContent = String(workspace.applicants.length);
       document.getElementById("product-count").textContent = String(workspace.products.length);
       document.getElementById("application-count").textContent = String(workspace.applications.length);
