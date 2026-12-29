@@ -1,0 +1,32 @@
+# Public information only. Private JagX Connect workspace data is never made public by this file.
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+# Google-Extended controls use of crawled material for certain Google generative AI products.
+# Allowing it does not guarantee use in AI answers and does not control Google Search AI features.
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
