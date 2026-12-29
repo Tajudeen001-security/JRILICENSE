@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Sign in to JRILICENSE using your existing JagX Connect account.">
+  <link rel="canonical" href="https://jrilicense-intelligence.vercel.app/auth/">
+  <title>Sign in with JagX Connect · JRILICENSE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#0b1015;--panel:#121a21;--line:#29343d;--muted:#9aaab4;--gold:#d6b477;--gold2:#f1d6a1;--mint:#87d7cb;--red:#f4a6a6}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#29313a 0,#111820 37%,var(--bg) 72%);color:#edf2f5;font:15px/1.6 Manrope,system-ui,sans-serif}
+    a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+    .shell{width:min(1080px,calc(100% - 36px));margin:0 auto;padding:25px 0 60px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:10px 0 20px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}.mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #9c8050;border-radius:12px;color:var(--gold2);font-weight:900;letter-spacing:-.08em}.brand-name{font-weight:900;letter-spacing:.14em}.brand-name small{display:block;color:#91a1ab;font:10px DM Mono,monospace;letter-spacing:.13em;margin-top:2px}
+    .top-tag{color:var(--muted);font:10px DM Mono,monospace;letter-spacing:.12em;text-align:right}
+    main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.8fr);gap:44px;align-items:center;padding:68px 0 40px}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--gold);font:11px DM Mono,monospace;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.02;letter-spacing:-.065em;margin:23px 0 18px}h1 em{font-style:normal;color:var(--gold2)}
+    .lead{max-width:600px;color:#b5c1c8;font-size:16px;line-height:1.85}
+    .checks{display:grid;gap:12px;margin-top:28px;color:#c6d0d6;font-size:13px}.check{display:flex;gap:10px;align-items:flex-start}.check b{color:var(--mint);font-size:15px}
+    .card{background:linear-gradient(155deg,rgba(24,34,43,.98),rgba(14,20,26,.98));border:1px solid #39434a;border-radius:22px;padding:28px;box-shadow:0 25px 85px #0007}
+    .card h2{margin:0;font-size:23px;letter-spacing:-.03em}.card-intro{color:var(--muted);font-size:13px;margin:7px 0 23px}
+    label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b9c5cb;margin:15px 0 7px}
+    input{width:100%;height:50px;background:#080d12;border:1px solid #39454d;border-radius:11px;color:#fff;padding:0 14px;font:14px Manrope;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d6b4771d}
+    button,.button{width:100%;min-height:49px;border:0;border-radius:11px;background:var(--gold);color:#111;font:900 13px Manrope;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;margin-top:20px;padding:12px 16px}
+    button:hover,.button:hover{background:var(--gold2);text-decoration:none}button:disabled{opacity:.6;cursor:wait}
+    .message{display:none;margin-top:14px;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.55}.message.error{display:block;background:#351c20;border:1px solid #7e3a42;color:#ffc3c3}.message.success{display:block;background:#142b28;border:1px solid #386d63;color:#aef0df}.message.info{display:block;background:#1b2730;border:1px solid #3c505d;color:#c6d9e4}
+    .foot{margin:17px 0 0;text-align:center;color:var(--muted);font-size:12px}.links{display:flex;justify-content:space-between;gap:12px;margin-top:19px;font-size:12px}
+    .hidden{display:none!important}
+    .connected-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid #396d60;background:#16342e;color:#aef0df;border-radius:30px;padding:6px 10px;font:10px DM Mono,monospace;white-space:nowrap}.dot{width:6px;height:6px;border-radius:50%;background:#72d5b8}
+    .provider{margin-top:18px;border:1px solid #3b4650;border-radius:13px;padding:14px;background:#0b1117}.provider small{display:block;color:var(--muted);font:10px DM Mono,monospace;letter-spacing:.12em}.provider strong{display:block;margin-top:4px;color:var(--gold2);font-size:14px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:#0b1117;border:1px solid #303b44;border-radius:12px;padding:12px}.stat strong{display:block;font-size:24px;letter-spacing:-.05em}.stat span{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4}
+    .draft-note{margin-top:16px;padding:13px 14px;background:#241e14;border:1px solid #685333;border-radius:11px;color:#e4d2a8;font-size:11px;line-height:1.65}
+    .secondary{background:transparent;color:#e7d4ad;border:1px solid #8b754f;margin-top:11px}.secondary:hover{background:#d6b47718}
+    .docs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:11px}
+    footer{border-top:1px solid var(--line);padding-top:18px;color:#80919c;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:800px){main{grid-template-columns:1fr;gap:28px;padding:44px 0 28px}.intro{text-align:center}.intro .eyebrow{justify-content:center}.checks{max-width:480px;margin:24px auto 0;text-align:left}.top-tag{max-width:150px;font-size:9px}.card{padding:22px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <a class="brand" href="../" aria-label="JRILICENSE homepage">
+      <span class="mark">JRI</span>
+      <span class="brand-name">JRILICENSE<small>TRUST · SAFETY · ACCOUNTABILITY</small></span>
+    </a>
+    <div class="top-tag">IDENTITY PROVIDER<br>JAGX CONNECT</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow">ONE ACCOUNT · SHARED IDENTITY</div>
+      <h1>Continue with<br><em>JagX Connect.</em></h1>
+      <p class="lead">JRILICENSE uses the same JagX Connect account and Supabase Auth system. Your identity is not duplicated, and you do not need to create a separate JRILICENSE password.</p>
+      <div class="checks">
+        <div class="check"><b>✓</b><span>Use the email and password of your existing JagX Connect account.</span></div>
+        <div class="check"><b>✓</b><span>New accounts are created only through the official JagX Connect sign-up flow.</span></div>
+        <div class="check"><b>✓</b><span>Your private applicant and product drafts remain linked to your verified account ID.</span></div>
+        <div class="check"><b>✓</b><span>The browser uses a public Supabase key and your user session. The server secret never enters this page.</span></div>
+      </div>
+    </section>
+    <section class="card" aria-live="polite">
+      <div id="signin-panel">
+        <h2>Sign in to JRILICENSE</h2>
+        <p class="card-intro">Use your existing JagX Connect account credentials.</p>
+        <form id="signin-form">
+          <label for="email">JagX Connect email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="you@example.com">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" maxlength="128" placeholder="Your JagX Connect password">
+          <button id="signin-button" type="submit">Continue securely <span aria-hidden="true">&nbsp;↗</span></button>
+        </form>
+        <div id="signin-message" class="message" role="status"></div>
+        <div class="links">
+          <a id="forgot-link" href="#">Forgot password?</a>
+          <a href="https://www.jagx-buddy-connect.name.ng/auth" target="_blank" rel="noopener noreferrer">Create JagX account ↗</a>
+        </div>
+        <p class="foot">No standalone JRILICENSE account is created here.</p>
+      </div>
+
+      <div id="connected-panel" class="hidden">
+        <div class="connected-head">
+          <div><div class="eyebrow">IDENTITY VERIFIED</div><h2 style="margin-top:12px">You're connected.</h2><p id="signed-in-as" class="card-intro"></p></div>
+          <span class="pill"><span class="dot"></span> ACTIVE</span>
+        </div>
+        <div class="provider">
+          <small>OFFICIAL BACKEND & BUSINESS INTEGRATION</small>
+          <strong id="provider-name">JagX Connect</strong>
+          <span id="provider-entity" style="display:block;color:#aebbc3;font-size:11px;margin-top:3px"></span>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong id="applicant-count">—</strong><span>Applicant workspaces</span></div>
+          <div class="stat"><strong id="product-count">—</strong><span>Product drafts</span></div>
+          <div class="stat"><strong id="application-count">—</strong><span>Assessment drafts</span></div>
+        </div>
+        <div id="workspace-message" class="message info">Your private preparation workspace is connected.</div>
+        <div class="draft-note">These are preparation drafts only. Formal assessment submissions, evidence intake, independent review and certificate issuance are not open. JRILICENSE certificate issuance remains disabled.</div>
+        <button id="refresh-button" type="button">Refresh my workspace</button>
+        <button id="signout-button" class="secondary" type="button">Sign out of this JRILICENSE session</button>
+        <div class="docs">
+          <a href="../standards/african-builders-code-2027.md">African Builders Code 2027 ↗</a>
+          <a href="../standards/ai-governance-standard-2027.md">AI Governance 2027 ↗</a>
+          <a href="../agents/">Public programme information ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>JRILICENSE · A technology assurance framework in development.</span>
+    <span><a href="../">Public framework</a> · <a href="https://www.jagx-buddy-connect.name.ng/" target="_blank" rel="noopener noreferrer">JagX Connect</a></span>
+  </footer>
+</div>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2.117.3";
+
+  const SUPABASE_URL = "https://fwjxhozxlucaywpavznu.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Ie9YorA78Xkqv5GRK6or6A_22LUAaTz";
+  const JAGX_AUTH_URL = "https://www.jagx-buddy-connect.name.ng/auth";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, flowType: "pkce" }
+  });
+
+  const signinPanel = document.getElementById("signin-panel");
+  const connectedPanel = document.getElementById("connected-panel");
+  const signinForm = document.getElementById("signin-form");
+  const signinButton = document.getElementById("signin-button");
+  const signinMessage = document.getElementById("signin-message");
+  const workspaceMessage = document.getElementById("workspace-message");
+
+  function showMessage(target, message, kind = "info") {
+    target.textContent = message;
+    target.className = "message " + kind;
+  }
+  function clearMessage(target) {
+    target.textContent = "";
+    target.className = "message";
+  }
+  function setBusy(busy) {
+    signinButton.disabled = busy;
+    signinButton.textContent = busy ? "Checking your JagX account…" : "Continue securely ↗";
+  }
+  function showSignedIn(email) {
+    signinPanel.classList.add("hidden");
+    connectedPanel.classList.remove("hidden");
+    document.getElementById("signed-in-as").textContent = email || "JagX Connect account";
+  }
+  function showSignedOut() {
+    connectedPanel.classList.add("hidden");
+    signinPanel.classList.remove("hidden");
+  }
+
+  async function loadWorkspace() {
+    document.getElementById("refresh-button").disabled = true;
+    showMessage(workspaceMessage, "Checking your private JRILICENSE workspace…", "info");
+    try {
+      const { data: userData, error: userError } = await supabase.auth.getUser();
+      if (userError || !userData?.user) throw new Error("Your JagX Connect session has expired. Please sign in again.");
+
+      const [integrationResult, workspaceResult] = await Promise.all([
+        supabase.functions.invoke("jrilicense-api", { body: { action: "integration_status" } }),
+        supabase.functions.invoke("jrilicense-api", { body: { action: "workspace" } })
+      ]);
+      if (integrationResult.error) throw new Error(integrationResult.error.message || "JagX Connect integration could not be checked.");
+      if (!integrationResult.data?.ok || !integrationResult.data?.data) throw new Error(integrationResult.data?.error || "Official JagX Connect integration is unavailable.");
+      if (workspaceResult.error) throw new Error(workspaceResult.error.message || "Your JRILICENSE workspace could not be loaded.");
+      if (!workspaceResult.data?.ok || !workspaceResult.data?.data) throw new Error(workspaceResult.data?.error || "Your JRILICENSE workspace could not be loaded.");
+
+      const integration = integrationResult.data.data;
+      const workspace = workspaceResult.data.data;
+      if (!Array.isArray(workspace.applicants) || !Array.isArray(workspace.products) || !Array.isArray(workspace.applications)) {
+        throw new Error("The JRILICENSE API returned an incomplete workspace. Please refresh and try again.");
+      }
+      if (integration.auth_mode !== "shared_supabase_user_jwt" || integration.programme_authority !== false) {
+        throw new Error("The integration configuration did not pass its security check.");
+      }
+
+      document.getElementById("provider-name").textContent = integration.provider_name;
+      document.getElementById("provider-entity").textContent = integration.legal_entity_name + " · same JagX Connect identity";
+      document.getElementById("applicant-count").textContent = String(workspace.applicants.length);
+      document.getElementById("product-count").textContent = String(workspace.products.length);
+      document.getElementById("application-count").textContent = String(workspace.applications.length);
+      showMessage(workspaceMessage, "Authenticated by JagX Connect. Your private JRILICENSE draft workspace is connected.", "success");
+    } catch (error) {
+      showMessage(workspaceMessage, error instanceof Error ? error.message : "Could not load the JRILICENSE workspace.", "error");
+    } finally {
+      document.getElementById("refresh-button").disabled = false;
+    }
+  }
+
+  signinForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage(signinMessage);
+    setBusy(true);
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      if (!data?.user) throw new Error("JagX Connect could not verify this account.");
+      showSignedIn(data.user.email);
+      await loadWorkspace();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Sign-in failed.";
+      showMessage(signinMessage, message, "error");
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  document.getElementById("forgot-link").addEventListener("click", async (event) => {
+    event.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    if (!email) {
+      showMessage(signinMessage, "Enter your JagX Connect email first, then choose Forgot password again.", "info");
+      document.getElementById("email").focus();
+      return;
+    }
+    showMessage(signinMessage, "Sending password recovery through JagX Connect…", "info");
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: JAGX_AUTH_URL });
+      if (error) throw error;
+      showMessage(signinMessage, "Recovery instructions have been sent. Complete the password reset on the official JagX Connect page, then return here to sign in.", "success");
+    } catch (error) {
+      showMessage(signinMessage, error instanceof Error ? error.message : "Password recovery could not be started.", "error");
+    }
+  });
+
+  document.getElementById("refresh-button").addEventListener("click", () => void loadWorkspace());
+  document.getElementById("signout-button").addEventListener("click", async () => {
+    await supabase.auth.signOut();
+    showSignedOut();
+    clearMessage(signinMessage);
+  });
+
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (sessionData.session) {
+    const { data: userData, error } = await supabase.auth.getUser();
+    if (!error && userData?.user) {
+      showSignedIn(userData.user.email);
+      await loadWorkspace();
+    } else {
+      await supabase.auth.signOut();
+      showSignedOut();
+    }
+  }
+</script>
+</body>
+</html>
