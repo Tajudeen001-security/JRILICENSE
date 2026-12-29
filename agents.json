@@ -55,10 +55,12 @@
       "public_certificate_verification"
     ],
     "sso_api_operational": true,
-    "sso_status": "backend_and_database_deployed_web_signin_and_callback_source_committed_pending_production_deployment_and_browser_end_to_end_validation",
+    "sso_status": "api_version_8_and_database_deployed_web_signin_and_callback_source_committed_pending_production_deployment_and_browser_end_to_end_validation",
     "sso_protocol": "single_use_pkce_handoff_with_60_second_code_and_15_minute_jrilicense_only_portal_session",
     "native_external_browser_requires_own_signin": true,
-    "portal_session_token_in_jagx_url": false
+    "portal_session_token_in_jagx_url": false,
+    "sso_api_version": 8,
+    "exchange_rate_limit": "20 attempts per minute per HMAC-SHA-256 keyed network fingerprint; raw IP addresses are not stored"
   },
   "trust_boundaries": {
     "government_endorsement_claimed": false,
