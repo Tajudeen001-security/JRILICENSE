@@ -24,7 +24,7 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 - An application brief downloaded locally as a text file. The brief is not submitted to JRILICENSE.
 - A clear explanation of the proposed assurance lifecycle and verification safeguards.
 - A public AI-agent discovery page at `/agents/`, structured status data at `/agents.json`, an `llms.txt` summary and crawler permissions in `/robots.txt`.
-- A `/auth/` page that signs existing users into the same JagX Connect Supabase Auth project; new account registration stays on the official JagX Connect sign-up page.
+- A `/auth/` sign-in page and `/auth/callback/` PKCE callback that use a single-use JagX Connect identity handoff; all sign-up and credential authentication remain on JagX Connect.
 - A documented, JWT-protected API at `docs/api-integration.md`; the Edge Function is hosted in the existing JagX Connect Supabase project, not a second JRILICENSE backend.
 - The 2027 African Technology Builders Code (JRI-ABC-2027) and AI Governance and Agent Safety Standard (JRI-AI-2027), both version 0.1 consultation drafts.
 - Links to African Union, Nigerian and international legal/standards references.
@@ -45,7 +45,7 @@ The initial authenticated API and private data foundation are deployed in the Ja
 
 See the [JagX Connect integration architecture](docs/jagx-connect-integration.md) and the [backend status guide](https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md) for exact implementation boundaries.
 
-The separate-origin single-use SSO exchange remains a future step. A cross-origin JRILICENSE portal must not receive a JagX access or refresh token in a URL.
+The separate-origin PKCE SSO handoff API and database session exchange are deployed. The static sign-in/callback UI is committed but awaits production website deployment and real-user browser validation. Portal sessions are short-lived, JRILICENSE-scoped and revocable; no JagX access or refresh token is placed in a URL.
 
 ## Repository structure
 
