@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://jrilicense.vercel.app/sitemap.xml
+Sitemap: https://jrilicense-intelligence.vercel.app/sitemap.xml
