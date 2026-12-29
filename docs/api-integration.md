@@ -38,7 +38,7 @@ The function requires a valid Supabase Auth JWT (`verify_jwt=true`) and verifies
 - `Authorization: Bearer <access_token>`: the current signed-in user's JagX Connect access token.
 - `Content-Type: application/json`.
 
-The publishable key identifies the Supabase project; it is not a user permission or a replacement for the authenticated access token. The Supabase service-role secret is used only inside the Edge Function and must never be placed in the JRILICENSE website, native app, HTML, JavaScript bundle, Git repository or a public document.
+The publishable key identifies the Supabase project; it is not a user permission or a replacement for the authenticated access token. The Supabase service-role secret is used only inside the Edge Function and must never be placed in the JRILICENSE website, native app, HTML, JavaScript bundle, Git repository or a public document. No separate long-lived private API key is generated for the browser integration: user access is bound to the verified JagX Connect JWT, while server-only privileged access stays inside the Edge Function.
 
 ### Supported actions
 
@@ -74,7 +74,7 @@ A private record in `jrilicense.integration_principals` identifies the first-par
 - Scopes: identity verification, private workspace read, applicant draft create, product draft create and assessment draft create.
 - Programme decision authority: **false**.
 
-The legal entity was matched to the approved JagX business-registration record and its verified JagX account owner. This registers platform integration ownership only; it does not appoint a certification board, assessor, reviewer or decision authority.
+The integration principal stores a foreign key to the approved JagX business-registration record. The status endpoint joins that exact registration to the verified owner and reports the integration as active only while the business registration remains approved. This registers platform integration ownership only; it does not appoint a certification board, assessor, reviewer or decision authority.
 
 The principal table is in the private `jrilicense` schema with RLS enabled and forced. `anon` and `authenticated` have no schema/table access. A server-only `public.jrilicense_integration_status()` RPC exposes only non-secret integration metadata and can be executed only by `service_role`.
 
