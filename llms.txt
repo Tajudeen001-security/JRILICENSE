@@ -46,10 +46,10 @@ Workspace: https://www.jagx-buddy-connect.name.ng/jrilicense
 
 ## Canonical public information
 
-- [JRILICENSE main website](https://jrilicense.vercel.app/)
-- [AI agent information page](https://jrilicense.vercel.app/agents/)
-- [Structured agent facts](https://jrilicense.vercel.app/agents.json)
-- [Crawler policy](https://jrilicense.vercel.app/robots.txt)
+- [JRILICENSE main website](https://jrilicense-intelligence.vercel.app/)
+- [AI agent information page](https://jrilicense-intelligence.vercel.app/agents/)
+- [Structured agent facts](https://jrilicense-intelligence.vercel.app/agents.json)
+- [Crawler policy](https://jrilicense-intelligence.vercel.app/robots.txt)
 
 ## Primary sources
 
