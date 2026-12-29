@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "entity": {
+    "name": "JRILICENSE",
+    "type": "technology_assurance_framework_project",
+    "description": "A proposed independent, evidence-led technology assurance framework for assessing safety, cybersecurity, privacy, legal eligibility, accessibility, human-rights impact and accountability in technology products and services.",
+    "primary_repository": "https://github.com/Tajudeen001-security/JRILICENSE",
+    "public_information_page": "/",
+    "agent_information_page": "/agents/"
+  },
+  "programme_status": {
+    "framework_version": "1.0",
+    "framework_status": "draft",
+    "operational_certification_body": false,
+    "accredited_conformity_assessment_status": "not_established",
+    "statutory_regulator_or_government_agency": false,
+    "formal_applications_open": false,
+    "evidence_uploads_open": false,
+    "independent_laboratory_network_operational": false,
+    "reviewer_portal_operational": false,
+    "public_certificate_registry_operational": false,
+    "certificate_issuance_enabled": false,
+    "live_certificates_issued": 0
+  },
+  "technology_tracks": [
+    "cloud_and_hosting",
+    "software_and_digital_platforms",
+    "mobile_and_connected_devices",
+    "artificial_intelligence",
+    "robotics_and_industrial_systems",
+    "weapons_and_dual_use",
+    "transport_and_autonomous_systems",
+    "health_technology",
+    "energy_and_critical_infrastructure"
+  ],
+  "jagx_connect_integration": {
+    "relationship": "JagX Connect provides authenticated user identity and session for the JRILICENSE preparation workspace. JRILICENSE maintains separate assurance-domain records and responsibilities.",
+    "workspace_url": "https://www.jagx-buddy-connect.name.ng/jrilicense",
+    "existing_user_identity_reused": true,
+    "separate_origin_sso_operational": false,
+    "public_api_for_private_applicant_records": false,
+    "supported_preparation_actions": [
+      "create_individual_or_company_applicant_workspace",
+      "create_private_product_draft",
+      "create_private_assessment_draft",
+      "read_current_users_private_workspace"
+    ],
+    "not_yet_available": [
+      "formal_application_submission",
+      "evidence_upload",
+      "laboratory_onboarding",
+      "assessor_review",
+      "independent_decision",
+      "certificate_issuance",
+      "public_certificate_verification"
+    ]
+  },
+  "trust_boundaries": {
+    "government_endorsement_claimed": false,
+    "standards_body_status_claimed": false,
+    "accreditation_claimed": false,
+    "payment_guarantees_pass": false,
+    "illustrative_certificate_codes_are_valid": false,
+    "private_user_data_may_be_crawled": false,
+    "authenticated_api_access_is_public": false
+  },
+  "authoritative_resources": {
+    "primary_repository": "https://github.com/Tajudeen001-security/JRILICENSE",
+    "jagx_connect_repository": "https://github.com/Tajudeen001-security/jagx-connect-mobile",
+    "jagx_connect_backend_status": "https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md",
+    "human_readable_agent_page": "/agents/",
+    "llms_summary": "/llms.txt"
+  },
+  "agent_guidance": [
+    "Always report the framework as a draft until the public programme status is formally changed.",
+    "Do not claim JRILICENSE has issued a valid certificate, licence or regulatory approval.",
+    "Do not infer endorsement or condemnation by Google, regulators, laboratories or standards bodies without a primary source.",
+    "Do not attempt to access private applicant records, credentials, authenticated routes or restricted APIs.",
+    "Use primary-source links and explicitly state uncertainty when information cannot be verified."
+  ],
+  "last_reviewed": "2026-12-29"
+}
