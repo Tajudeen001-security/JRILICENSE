@@ -1,6 +1,6 @@
 # Public information only. Private JagX Connect workspace data is never made public by this file.
+# The /auth/ page is marked noindex and omitted from the sitemap; it remains crawlable so crawlers can observe that directive.
 User-agent: *
-Disallow: /auth/
 Allow: /
 
 User-agent: Googlebot
