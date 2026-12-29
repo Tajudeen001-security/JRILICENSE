@@ -126,7 +126,7 @@ Because the app and JRILICENSE site are separate origins, their browser sessions
 
 ### Official business integration principal
 
-The live private schema now includes `jrilicense.integration_principals`. The `jagx-connect-official` record is linked to the approved JAGX TECHNOLOGIES LIMITED business registration and its verified JagX account owner. The principal uses `shared_supabase_user_jwt` and the existing JagX Connect Supabase project.
+The live private schema now includes `jrilicense.integration_principals`. The `jagx-connect-official` record contains a foreign key to the approved JAGX TECHNOLOGIES LIMITED business-registration row and is linked to its verified JagX account owner. The status API checks the linked registration is still approved and owner-matched. The principal uses `shared_supabase_user_jwt` and the existing JagX Connect Supabase project.
 
 The public project publishable key identifies the project in the browser. Each user request is authorized by that user's verified access token. The Supabase service-role secret remains only in the Edge Function environment. No service-role key or long-lived private client secret is exposed to the website.
 
