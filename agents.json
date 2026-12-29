@@ -5,8 +5,8 @@
     "type": "technology_assurance_framework_project",
     "description": "A proposed independent, evidence-led technology assurance framework for assessing safety, cybersecurity, privacy, legal eligibility, accessibility, human-rights impact and accountability in technology products and services.",
     "primary_repository": "https://github.com/Tajudeen001-security/JRILICENSE",
-    "public_information_page": "https://jrilicense.vercel.app/",
-    "agent_information_page": "https://jrilicense.vercel.app/agents/"
+    "public_information_page": "https://jrilicense-intelligence.vercel.app/",
+    "agent_information_page": "https://jrilicense-intelligence.vercel.app/agents/"
   },
   "programme_status": {
     "framework_version": "1.0",
@@ -68,10 +68,10 @@
     "primary_repository": "https://github.com/Tajudeen001-security/JRILICENSE",
     "jagx_connect_repository": "https://github.com/Tajudeen001-security/jagx-connect-mobile",
     "jagx_connect_backend_status": "https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md",
-    "human_readable_agent_page": "https://jrilicense.vercel.app/agents/",
-    "llms_summary": "https://jrilicense.vercel.app/llms.txt",
-    "structured_agent_facts": "https://jrilicense.vercel.app/agents.json",
-    "robots": "https://jrilicense.vercel.app/robots.txt"
+    "human_readable_agent_page": "https://jrilicense-intelligence.vercel.app/agents/",
+    "llms_summary": "https://jrilicense-intelligence.vercel.app/llms.txt",
+    "structured_agent_facts": "https://jrilicense-intelligence.vercel.app/agents.json",
+    "robots": "https://jrilicense-intelligence.vercel.app/robots.txt"
   },
   "agent_guidance": [
     "Always report the framework as a draft until the public programme status is formally changed.",
