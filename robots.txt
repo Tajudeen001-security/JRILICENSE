@@ -1,5 +1,6 @@
 # Public information only. Private JagX Connect workspace data is never made public by this file.
 User-agent: *
+Disallow: /auth/
 Allow: /
 
 User-agent: Googlebot
