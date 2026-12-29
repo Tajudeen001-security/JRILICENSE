@@ -119,5 +119,10 @@
       "website": "https://www.jagx-buddy-connect.name.ng",
       "source": "https://github.com/Tajudeen001-security/jagx-connect-mobile"
     }
+  },
+  "resources": {
+    "ecosystem_registry_page": "https://jrilicense-intelligence.vercel.app/agents/registry.html",
+    "ecosystem_registry_json": "https://jrilicense-intelligence.vercel.app/agents/registry.json",
+    "jagx_connect_public_claims_policy": "https://jrilicense-intelligence.vercel.app/docs/jagx-connect-public-claims-policy.md"
   }
 }
