@@ -56,6 +56,8 @@ The publishable key identifies the Supabase project; it is not a user permission
 | `create_application` | Create a private assessment draft; the selected track must match the product category. | 8/min |
 | `revoke_session` | Revoke the current JRILICENSE portal session. | 10/min |
 
+SSO code exchanges are limited to 20 attempts per minute per SHA-256 network fingerprint. The raw IP/network address is not stored.
+
 ### Example request
 
 ```javascript
