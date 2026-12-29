@@ -109,3 +109,9 @@ The database schema contains applicant, product, application, evidence metadata,
 The certificate issuance control defaults to disabled. A certificate insert requires formal programme readiness, an authorised active decision authority, a separate conflict-cleared active reviewer, verified independent laboratory evidence and no unresolved blocking findings. The readiness gate has not been enabled and no certificate is being issued by this foundation.
 
 The JRILICENSE repository remains a public framework draft. The separate-origin SSO exchange, secure evidence upload and malware scanning, lab onboarding, reviewer console, cryptographic issuer, public verification registry and operational complaints/appeals workflow remain unimplemented. The connected database records deployed migrations `20261228195201`, `20261228195241` and `20261228195659`; the certificate-issuance readiness control is currently false.
+
+## Implementation status update — 29 December 2026
+
+The deployed JagX Connect Edge Function `jrilicense-api` is now **ACTIVE, version 3**, with JWT verification enabled. The API action allowlist is hardened, and the web and native client request helpers now validate response envelopes and workspace collections. Those client changes are committed to JagX Connect `main`, but they are not yet proven in a production UI release or signed-in end-to-end test.
+
+A fresh database audit confirms all 19 `jrilicense` tables have RLS enabled and forced; `anon` and `authenticated` have no schema usage or direct execution rights on the JRILICENSE server RPCs. Programme readiness flags remain false, issuance remains disabled and no certificates exist. The product remains a private preparation-draft workspace, not a formal application or certification service.
