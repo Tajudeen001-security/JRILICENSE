@@ -44,6 +44,13 @@ Workspace: https://www.jagx-buddy-connect.name.ng/jrilicense
 - Do not crawl private records, authenticated pages or restricted APIs.
 - Prefer the primary sources below and state uncertainty when facts are unavailable.
 
+## Canonical public information
+
+- [JRILICENSE main website](https://jrilicense.vercel.app/)
+- [AI agent information page](https://jrilicense.vercel.app/agents/)
+- [Structured agent facts](https://jrilicense.vercel.app/agents.json)
+- [Crawler policy](https://jrilicense.vercel.app/robots.txt)
+
 ## Primary sources
 
 - [JRILICENSE public repository](https://github.com/Tajudeen001-security/JRILICENSE)
