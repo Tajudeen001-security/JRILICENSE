@@ -7,9 +7,11 @@
   const PENDING_KEY = "jrilicense_pending_sso";
   const SESSION_KEY = "jrilicense_portal_session";
   const url = new URL(window.location.href);
-  const code = url.searchParams.get("code") || "";
-  const state = url.searchParams.get("state") || "";
+  const callbackFragment = new URLSearchParams(url.hash.replace(/^#/, ""));
+  const code = callbackFragment.get("code") || "";
+  const state = callbackFragment.get("state") || "";
   // Remove the one-time code from visible history before any network request.
+  // URL fragments are not included in the callback HTTP request or access logs.
   window.history.replaceState({}, "", url.pathname);
 
   const title = document.getElementById("title");
