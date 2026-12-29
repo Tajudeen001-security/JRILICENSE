@@ -38,7 +38,7 @@ The Edge Function gateway has `verify_jwt=false` so the code-exchange action can
 
 ## Deployed draft API
 
-The JagX Connect Supabase Edge Function `jrilicense-api` is **ACTIVE, version 7**, at:
+The JagX Connect Supabase Edge Function `jrilicense-api` is **ACTIVE, version 8**, at:
 
 ```text
 POST https://fwjxhozxlucaywpavznu.supabase.co/functions/v1/jrilicense-api
@@ -57,10 +57,10 @@ Supported actions:
 - `create_product` — create a product draft for an applicant where the caller is an owner, admin or submitter;
 - `create_application` — create a private draft whose track must match the product category;
 - `create_handoff` — create a 60-second, PKCE-bound single-use code from a verified JagX Connect session (3 per user per minute);
-- `exchange_handoff` — atomically consume the handoff code and issue a 15-minute JRILICENSE-only portal session (exchange attempts are limited to 20 per minute per SHA-256 network fingerprint);
+- `exchange_handoff` — atomically consume the handoff code and issue a 15-minute JRILICENSE-only portal session (exchange attempts are limited to 20 per minute per HMAC-SHA-256 keyed network fingerprint; the server derives the fingerprint using a secret key and stores no raw IP address);
 - `revoke_session` — revoke the current portal session.
 
-The handoff code is bound to the exact callback, audience `jrilicense`, state hash and S256 PKCE challenge. Both the initiation details and one-use return code are carried in URL fragments, not query strings. The callback removes the fragment from browser history before making the exchange request. The raw network address is not stored for rate limiting.
+The handoff code is bound to the exact callback, audience `jrilicense`, state hash and S256 PKCE challenge. Both the initiation details and one-use return code are carried in URL fragments, not query strings. The callback removes the fragment from browser history before making the exchange request. The raw network address is not stored for rate limiting. The limiter uses a server-keyed HMAC-SHA-256 fingerprint (not a plain SHA-256 hash), preventing offline guessing of low-entropy network identifiers from the stored fingerprint.
 
 The private `jrilicense` schema has RLS enabled and forced on all 22 tables. `anon` and `authenticated` have no direct schema/table grants. Server-only service-role RPCs perform narrowly scoped operations after authentication. The service-role key must never enter a web/native bundle or public repository file.
 
