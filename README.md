@@ -45,7 +45,7 @@ The initial authenticated API and private data foundation are deployed in the Ja
 
 See the [JagX Connect integration architecture](docs/jagx-connect-integration.md) and the [backend status guide](https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md) for exact implementation boundaries.
 
-The separate-origin PKCE SSO handoff API and database session exchange are deployed. The static sign-in/callback UI is committed but awaits production website deployment and real-user browser validation. Portal sessions are short-lived, JRILICENSE-scoped and revocable; no JagX access or refresh token is placed in a URL.
+The separate-origin PKCE SSO handoff API and database session exchange are deployed. The static sign-in/callback UI is committed but awaits production website deployment and real-user browser validation. Portal sessions are short-lived, JRILICENSE-scoped and revocable; no JagX access or refresh token is placed in a URL. The React Native app's own session is isolated from system-browser storage, so opening the web portal from the native app may require the user to authenticate in that browser.
 
 ## Repository structure
 
