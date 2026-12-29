@@ -41,9 +41,9 @@ The private JRILICENSE data foundation and API are deployed inside the existing 
 - loading the signed-in applicant workspace;
 - creating an individual or company applicant workspace;
 - creating private product drafts;
-- creating private assessment drafts.
-- creating and exchanging 60-second, one-use PKCE sign-in handoffs into 15-minute, JRILICENSE-only portal sessions;
-- revoking portal sessions and rate-limiting exchange attempts.
+- creating private assessment drafts;
+- creating and exchanging 60-second, one-use PKCE sign-in handoffs into 15-minute, JRILICENSE-only portal sessions; and
+- revoking portal sessions and rate-limiting exchange attempts. The deployed `jrilicense-api` is version 8; exchange attempts are limited using a server-keyed HMAC-SHA-256 network fingerprint without storing raw IP addresses.
 
 See the [JagX Connect integration architecture](docs/jagx-connect-integration.md) and the [backend status guide](https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md) for exact implementation boundaries.
 
