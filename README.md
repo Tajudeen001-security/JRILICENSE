@@ -37,11 +37,13 @@ The website provides public, crawlable information at `/agents/`, structured fac
 
 JRILICENSE is available from the Discover area in the JagX Connect web and native apps. It uses the existing JagX Connect sign-in; it does not create a separate password system.
 
-The initial authenticated API and private data foundation are deployed in the JagX Connect backend. The current API supports:
+The private JRILICENSE data foundation and API are deployed inside the existing JagX Connect Supabase project. The API supports:
 - loading the signed-in applicant workspace;
 - creating an individual or company applicant workspace;
 - creating private product drafts;
 - creating private assessment drafts.
+- creating and exchanging 60-second, one-use PKCE sign-in handoffs into 15-minute, JRILICENSE-only portal sessions;
+- revoking portal sessions and rate-limiting exchange attempts.
 
 See the [JagX Connect integration architecture](docs/jagx-connect-integration.md) and the [backend status guide](https://github.com/Tajudeen001-security/jagx-connect-mobile/blob/main/supabase/JRILICENSE_BACKEND.md) for exact implementation boundaries.
 
