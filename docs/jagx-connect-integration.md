@@ -48,6 +48,14 @@ The function uses per-user rate limits. Current limits are 120 workspace reads, 
 
 The database's `jrilicense` schema is non-public, RLS is enabled and forced on its tables, and `anon`/ `authenticated` have no direct schema/table grants. A server-only service-role client performs the scoped operations after verifying the caller. The service-role key must never enter the web or native bundle.
 
+## Public agent discovery
+
+The separate JRILICENSE static-site source now includes a human-readable agent page at `/agents/`, machine-readable status at `/agents.json`, a concise `/llms.txt` summary and a root `/robots.txt` policy. The public homepage links to the agent page. The JagX Connect web and native JRILICENSE workspaces also link to the agent-facts source directory in the public JRILICENSE repository.
+
+These public resources describe only the framework's actual draft status and the currently deployed JagX Connect preparation workflow. They must never expose private applicant records, credentials or authenticated API routes. They do not promise indexing or guarantee that an AI provider will crawl, cite or use the material.
+
+The GitHub repository currently has GitHub Pages disabled, and the newest Vercel project has no deployment or domain assigned. Therefore the new `/agents/`, `/agents.json`, `/llms.txt` and `/robots.txt` routes are committed in source but are not yet confirmed live on a public JRILICENSE website origin. Configure the final canonical domain and deploy the repository before submitting these route URLs to Search Console or claiming that agents can fetch them from the production website.
+
 ## Data ownership
 
 JRILICENSE maintains its own records in a dedicated, non-public `jrilicense` database schema in the JagX Connect Supabase project, linked to the verified JagX subject rather than duplicating JagX authentication:
