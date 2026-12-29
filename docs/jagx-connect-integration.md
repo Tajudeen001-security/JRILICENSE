@@ -38,17 +38,33 @@ The Edge Function gateway has `verify_jwt=false` so the code-exchange action can
 
 ## Deployed draft API
 
-The JagX Connect Edge Function `jrilicense-api` is deployed with JWT verification enabled. It is called at `/functions/v1/jrilicense-api` using the user's existing Supabase Auth session. The function verifies the JWT again with Auth, derives the subject from that verified user, and never trusts a client-supplied user ID or role.
+The JagX Connect Supabase Edge Function `jrilicense-api` is **ACTIVE, version 7**, at:
 
-Supported request actions are:
-- `workspace` — read only the caller's own applicant memberships, products and assessment drafts;
+```text
+POST https://fwjxhozxlucaywpavznu.supabase.co/functions/v1/jrilicense-api
+```
+
+Supabase gateway JWT verification is disabled only so the one-use SSO code-exchange action can be reached without an existing user JWT. Every other action is manually authenticated inside the Edge Function:
+
+- JagX user access tokens are verified with Supabase Auth `getUser()`.
+- JRILICENSE portal tokens are checked against `jrilicense.portal_sessions`, including expiry, revocation, current approved integration status and action scopes.
+- The subject user ID is derived only from the verified server-side identity; no client-supplied user ID or role is trusted.
+
+Supported actions:
+- `workspace` — read only the caller's private applicant memberships, products and assessment drafts;
+- `integration_status` — read non-secret metadata for the approved JagX Connect business integration;
 - `create_applicant` — create an individual or company preparation workspace;
 - `create_product` — create a product draft for an applicant where the caller is an owner, admin or submitter;
-- `create_application` — create a draft assessment record whose track must match the product category.
+- `create_application` — create a private draft whose track must match the product category;
+- `create_handoff` — create a 60-second, PKCE-bound single-use code from a verified JagX Connect session (3 per user per minute);
+- `exchange_handoff` — atomically consume the handoff code and issue a 15-minute JRILICENSE-only portal session (exchange attempts are limited to 20 per minute per SHA-256 network fingerprint);
+- `revoke_session` — revoke the current portal session.
 
-The function uses per-user rate limits. Current limits are 120 workspace reads, 5 applicant creations, 12 product draft creations and 8 assessment draft creations per minute. It does not offer an action to submit an application, upload evidence, change a review outcome, approve a decision or issue a certificate.
+The handoff code is bound to the exact callback, audience `jrilicense`, state hash and S256 PKCE challenge. Both the initiation details and one-use return code are carried in URL fragments, not query strings. The callback removes the fragment from browser history before making the exchange request. The raw network address is not stored for rate limiting.
 
-The database's `jrilicense` schema is non-public, RLS is enabled and forced on its tables, and `anon`/ `authenticated` have no direct schema/table grants. A server-only service-role client performs the scoped operations after verifying the caller. The service-role key must never enter the web or native bundle.
+The private `jrilicense` schema has RLS enabled and forced on all 22 tables. `anon` and `authenticated` have no direct schema/table grants. Server-only service-role RPCs perform narrowly scoped operations after authentication. The service-role key must never enter a web/native bundle or public repository file.
+
+Formal submission, evidence upload, laboratory onboarding, reviewer decisions, approval and certificate issuance are not exposed through this API. Certificate issuance remains disabled.
 
 ## Public agent discovery
 
@@ -130,7 +146,7 @@ The SSO API and database functions are deployed in the existing JagX Connect Sup
 
 The exchange creates a 15-minute JRILICENSE-only portal session. Its token hash is stored in the private schema; the raw opaque token is kept in tab-scoped `sessionStorage`. The token is not an HttpOnly cookie and cannot access general JagX Data API operations. API requests are scope-checked and the session can be revoked. The static hosting constraint and session-storage limitation are documented in [the API integration guide](api-integration.md).
 
-The deployed Edge Function is **ACTIVE, version 6**. Gateway JWT verification is disabled for the one-use code-exchange route, but protected actions are verified inside the function: JagX JWTs with Supabase Auth `getUser()`, portal tokens against the private session table. The service-role key remains server-side. The database tests confirmed successful issue/exchange/validation/revocation and rejection of a replayed handoff code.
+The deployed Edge Function is **ACTIVE, version 7**. Gateway JWT verification is disabled for the one-use code-exchange route, but protected actions are verified inside the function: JagX JWTs with Supabase Auth `getUser()`, portal tokens against the private session table. The service-role key remains server-side. The database tests confirmed successful issue/exchange/validation/revocation; rejected an unregistered redirect, invalid PKCE proof and replay; and enforced the exchange rate limit. All test records were rolled back.
 
 ### Official business integration principal
 
