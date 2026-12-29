@@ -115,3 +115,31 @@ The JRILICENSE repository remains a public framework draft. The separate-origin 
 The deployed JagX Connect Edge Function `jrilicense-api` is now **ACTIVE, version 3**, with JWT verification enabled. The API action allowlist is hardened, and the web and native client request helpers now validate response envelopes and workspace collections. Those client changes are committed to JagX Connect `main`, but they are not yet proven in a production UI release or signed-in end-to-end test.
 
 A fresh database audit confirms all 19 `jrilicense` tables have RLS enabled and forced; `anon` and `authenticated` have no schema usage or direct execution rights on the JRILICENSE server RPCs. Programme readiness flags remain false, issuance remains disabled and no certificates exist. The product remains a private preparation-draft workspace, not a formal application or certification service.
+
+## Current implementation update — 29 December 2026
+
+### Shared JagX Connect identity
+
+The public JRILICENSE source now includes `/auth/`. This page uses the same Supabase Auth project as JagX Connect; it does not create a separate account store or credential system. Existing users enter their JagX Connect credentials. New sign-ups are redirected to the official JagX Connect sign-up page. Password recovery uses the shared Auth project and returns to the JagX Connect authentication page.
+
+Because the app and JRILICENSE site are separate origins, their browser sessions are stored separately. Users may need to sign in on each origin. This is shared identity, not yet a cross-origin OAuth/SSO handoff. No access or refresh token is put into a URL.
+
+### Official business integration principal
+
+The live private schema now includes `jrilicense.integration_principals`. The `jagx-connect-official` record is linked to the approved JAGX TECHNOLOGIES LIMITED business registration and its verified JagX account owner. The principal uses `shared_supabase_user_jwt` and the existing JagX Connect Supabase project.
+
+The public project publishable key identifies the project in the browser. Each user request is authorized by that user's verified access token. The Supabase service-role secret remains only in the Edge Function environment. No service-role key or long-lived private client secret is exposed to the website.
+
+The integration principal is constrained to `programme_authority=false`: it identifies the platform/API owner, not a certification authority, reviewer or assessor.
+
+### Current API
+
+The live `jrilicense-api` Edge Function is **ACTIVE, version 5**, with gateway JWT verification enabled. In addition to the private draft actions, it exposes authenticated `integration_status` metadata through a server-only RPC. The new API documentation is at [docs/api-integration.md](api-integration.md).
+
+The new private integration-principal table has RLS enabled and forced. The server-only RPC `public.jrilicense_integration_status()` uses an empty search path, and execution is revoked from `PUBLIC`, `anon` and `authenticated`.
+
+### Release state
+
+The backend and database changes are deployed and verified. The static JRILICENSE sign-in page, public navigation changes and updated web integration sources are committed to GitHub `main`, but the new website build has not yet been deployed and tested against the public URL. An authenticated browser test is still required.
+
+The programme-readiness controls remain false; formal assessment, secure evidence intake, independent reviewers, certificate issuance and public QR verification remain unavailable.
