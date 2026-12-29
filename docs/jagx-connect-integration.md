@@ -54,7 +54,7 @@ The separate JRILICENSE static-site source now includes a human-readable agent p
 
 These public resources describe only the framework's actual draft status and the currently deployed JagX Connect preparation workflow. They must never expose private applicant records, credentials or authenticated API routes. They do not promise indexing or guarantee that an AI provider will crawl, cite or use the material.
 
-The GitHub repository currently has GitHub Pages disabled, and the newest Vercel project has no deployment or domain assigned. Therefore the new `/agents/`, `/agents.json`, `/llms.txt` and `/robots.txt` routes are committed in source but are not yet confirmed live on a public JRILICENSE website origin. Configure the final canonical domain and deploy the repository before submitting these route URLs to Search Console or claiming that agents can fetch them from the production website.
+The public static site is now deployed on the verified Vercel production alias `https://jrilicense-intelligence.vercel.app/`. The canonical agent page is `https://jrilicense-intelligence.vercel.app/agents/`; the structured facts, llms summary, robots policy and sitemap are served from the same origin. The custom domain `jrilicense.vercel.app` is not assigned to this project. Do not use that unassigned hostname as a canonical URL.
 
 ## Data ownership
 
