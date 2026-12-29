@@ -57,12 +57,23 @@ The separate-origin PKCE SSO handoff API and database session exchange are deplo
 ├── styles.css
 ├── app.js
 ├── README.md
+├── DESIGN.md
+├── AGENTS.md
+├── .cursor/rules/jrilicense-design.mdc
+├── .github/copilot-instructions.md
 ├── docs/
+│   ├── design-resources.md
 │   └── jagx-connect-integration.md
 └── standards/
     ├── assurance-standard.md
     └── sector-assessment-matrix.md
 ```
+
+## Design system and AI coding tools
+
+The visual system, typography, colour tokens, layout rules, interaction standards, accessibility requirements and motion guidance are documented in [DESIGN.md](DESIGN.md). Read [AGENTS.md](AGENTS.md) before coding. Cursor and GitHub Copilot also receive repository-specific instructions automatically.
+
+The approved research sources and their access/licensing boundaries are listed in [docs/design-resources.md](docs/design-resources.md). The source sites are not bundled as runtime dependencies; the public website remains static HTML, CSS and vanilla JavaScript.
 
 ## Run locally
 
