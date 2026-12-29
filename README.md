@@ -24,6 +24,7 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 - An application brief downloaded locally as a text file. The brief is not submitted to JRILICENSE.
 - A clear explanation of the proposed assurance lifecycle and verification safeguards.
 - A public AI-agent discovery page at `/agents/`, structured status data at `/agents.json`, an `llms.txt` summary and crawler permissions in `/robots.txt`.
+- The 2027 African Technology Builders Code (JRI-ABC-2027) and AI Governance and Agent Safety Standard (JRI-AI-2027), both version 0.1 consultation drafts.
 - Links to African Union, Nigerian and international legal/standards references.
 
 ## Search and AI-agent discovery
@@ -113,3 +114,19 @@ Contributions should improve clarity, accessibility, security, legal accuracy an
 ## Licence
 
 Repository source-code licensing and programme-mark licensing are separate matters. No right to use a JRILICENSE certification mark is granted by viewing, copying or deploying this website. A repository source licence should be selected and added separately by the project owner after legal review.
+
+
+## 2027 African builder and AI standards
+
+The repository publishes two voluntary consultation drafts proposed for application from 1 January 2027:
+
+- [African Technology Builders Code 2027](standards/african-builders-code-2027.md) — baseline expectations for lawful, secure, accessible, transparent and accountable product development.
+- [AI Governance and Agent Safety Standard 2027](standards/ai-governance-standard-2027.md) — risk assessment, dataset provenance, African-language evaluation, human oversight, tool permission boundaries, prompt-injection resistance, incident response and high-impact deployment safeguards.
+
+Both documents are version 0.1 drafts published on 29 December 2026. They are voluntary programme guidance, not legislation, statutory rules, accreditation or certification. Applicability of laws and regulations must be assessed separately in each country and sector.
+
+## Community reports and earnings claims
+
+The project owner has reported receiving approximately 560 positive community statements that JagX Connect has helped people with income-generating or value-earning activity, including activity associated with live streams. This is an owner-reported, unverified figure; the repository does not currently contain an independently audited count, a consented testimonial register or substantiated payout records for all such statements. It must not be described as 560 verified earners, guaranteed daily income or proof that every user can earn. Any public earnings claim must be supported by consented, representative evidence and a clear explanation of eligibility, reward and payout terms.
+
+Some online comments may describe JagX Connect as a scam. Those comments are allegations, not established facts by themselves. Equally, this repository does not claim Google or any other third party has endorsed or condemned JagX Connect. Review specific allegations against source evidence and respond with verifiable product, security and payment information.
