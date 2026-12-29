@@ -23,7 +23,12 @@ Do not describe any product as JRILICENSE-certified until the programme has been
 - A preparation checklist stored locally in the visitor's browser.
 - An application brief downloaded locally as a text file. The brief is not submitted to JRILICENSE.
 - A clear explanation of the proposed assurance lifecycle and verification safeguards.
+- A public AI-agent discovery page at `/agents/`, structured status data at `/agents.json`, an `llms.txt` summary and crawler permissions in `/robots.txt`.
 - Links to African Union, Nigerian and international legal/standards references.
+
+## Search and AI-agent discovery
+
+The website provides public, crawlable information at `/agents/`, structured facts at `/agents.json`, a concise `llms.txt` summary and a root `robots.txt` policy. These resources explain the programme's draft status, the current JagX Connect preparation-workspace integration and the features that are not yet operational. They are intended to improve factual discovery; they do not guarantee indexing or endorsement. See [agent discovery and crawler boundaries](docs/agent-discovery.md).
 
 ## JagX Connect integration
 
