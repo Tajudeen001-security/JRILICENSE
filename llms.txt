@@ -6,7 +6,7 @@
 
 - Framework status: draft.
 - JagX Connect integration: signed-in users can create private applicant, product and assessment preparation drafts using their existing JagX Connect identity.
-- Cross-origin sign-in: the one-use PKCE API and database exchange are deployed; the static `/auth/` and `/auth/callback/` UI is committed but still needs production deployment and a real browser end-to-end test. The portal session is JRILICENSE-only, expires after 15 minutes and can be revoked. A native app opening the external browser may need a separate browser sign-in.
+- Cross-origin sign-in: the one-use PKCE API, database exchange and static `/auth/` and `/auth/callback/` UI are deployed. Both routes and their JavaScript assets passed HTTP 200 and security-header smoke checks on 2026-12-30; real browser end-to-end sign-in tests remain pending. The portal session is JRILICENSE-only, expires after 15 minutes and can be revoked. A native app opening the external browser may need a separate browser sign-in.
 - Formal submissions: not open.
 - Evidence uploads: not open.
 - Independent laboratory network: not yet operational.
@@ -32,7 +32,7 @@ JRILICENSE proposes an evidence-led assurance framework for technology products 
 
 ## JagX Connect relationship
 
-JagX Connect supplies the authenticated user identity for the in-app JRILICENSE preparation workspace. JRILICENSE keeps its own assurance-domain records. The current workspace supports private preparation drafts only. It does not accept evidence files or formal applications and cannot issue certificates. The deployed cross-origin SSO backend uses a 60-second single-use PKCE code and a 15-minute portal-only session. Do not claim the separate website login is production-live until the sign-in/callback UI is deployed and browser-tested.
+JagX Connect supplies the authenticated user identity for the in-app JRILICENSE preparation workspace. JRILICENSE keeps its own assurance-domain records. The current workspace supports private preparation drafts only. It does not accept evidence files or formal applications and cannot issue certificates. The deployed cross-origin SSO backend uses a 60-second single-use PKCE code and a 15-minute portal-only session. The separate website sign-in/callback UI is deployed and its static routes are verified, but do not claim the interactive sign-in experience is end-to-end verified until browser tests pass.
 
 Workspace: https://www.jagx-buddy-connect.name.ng/jrilicense
 
