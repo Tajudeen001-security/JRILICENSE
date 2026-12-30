@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1015">
+  <meta name="description" content="Public JRILICENSE website assessment record verification.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://jrilicense-intelligence.vercel.app/verify.html">
+  <link rel="stylesheet" href="styles.css">
+  <title>Verify a JRILICENSE Record</title>
+  <style>
+    .verify-shell{width:min(820px,calc(100% - 36px));margin:0 auto;padding:70px 0 90px}
+    .verify-card{margin-top:24px;padding:28px;background:#111922;border:1px solid #35414b;border-radius:20px}
+    .verify-card h1{font-size:clamp(30px,5vw,48px);margin:12px 0}
+    .verify-status{padding:14px;border-radius:12px;margin:18px 0;background:#18242d;color:#d7e3e9;border:1px solid #43515c}
+    .verify-status.good{border-color:#357c68;background:#132c27;color:#b8eadc}
+    .verify-status.warn{border-color:#755b32;background:#2c2415;color:#f1d6a1}
+    .verify-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:18px}
+    .verify-field{padding:12px;border:1px solid #2d3b45;border-radius:10px;background:#0b1117}
+    .verify-field small{display:block;color:#91a1ab;font:10px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+    .verify-field strong{display:block;margin-top:5px;overflow-wrap:anywhere}
+    .verify-note{margin-top:20px;color:#aab7bf;font-size:12px;line-height:1.75}
+  </style>
+  <script defer src="verify.js"></script>
+</head>
+<body>
+  <div class="topline"><span class="pulse"></span> PUBLIC REGISTRY · JRILICENSE</div>
+  <main class="verify-shell">
+    <a class="brand" href="/" aria-label="JRILICENSE home"><span class="brand-mark">J<span>R</span>I</span><span class="brand-name">JRILICENSE<small>TRUST. SAFETY. ACCOUNTABILITY.</small></span></a>
+    <section class="verify-card" aria-live="polite">
+      <div class="eyebrow">PUBLIC RECORD LOOKUP</div>
+      <h1>Verify a JRILICENSE record.</h1>
+      <p class="hero-lede">This registry displays the current status of public JRILICENSE records. Use the QR code or record link supplied with a report.</p>
+      <div id="verify-status" class="verify-status">Checking the registry…</div>
+      <div id="verify-fields" class="verify-fields"></div>
+      <p id="verify-note" class="verify-note">A website assessment request is not a licence certificate. Certificate issuance remains disabled until formal programme-readiness requirements are independently verified.</p>
+      <p><a class="text-link" href="/">Return to JRILICENSE ↗</a></p>
+    </section>
+  </main>
+</body>
+</html>
