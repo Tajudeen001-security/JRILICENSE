@@ -3,17 +3,32 @@
 **Target:** JagX Connect identity provider → JRILICENSE web portal  
 **API:** `jrilicense-api` version 8  
 **Callback:** `https://jrilicense-intelligence.vercel.app/auth/callback/`  
-**Current release state:** API/database deployed; website and JagX UI changes are source-committed; production browser flow is not yet verified.
+**Current release state:** API/database and JRILICENSE website sign-in/callback UI deployed; production static HTTP smoke checks passed on 30 December 2026; interactive browser flow is not yet verified.
+
+**Production deployment:** `dpl_BghBcC4FnQEfkwG3rQkGk7q2dFXL`  
+**Production commit:** `115c4ec778559817fc86513915b844e5ff090919`  
+**Canonical origin:** `https://jrilicense-intelligence.vercel.app/`
 
 This checklist is an acceptance plan. A checked item must have a real test result recorded by a maintainer; source review or a successful SQL transaction is not a browser end-to-end test.
 
 ## Before browser testing
 
-- [ ] Deploy the current JRILICENSE `main` commit to the existing Vercel production project without changing the canonical domain.
-- [ ] Confirm `/auth/`, `/auth/auth.js`, `/auth/callback/` and `/auth/callback/callback.js` return successfully over HTTPS.
-- [ ] Confirm the authentication routes send `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and the restrictive Content Security Policy from `vercel.json`.
-- [ ] Confirm the sign-in page has no password field or independent sign-up form and links to the official JagX Connect authentication page.
-- [ ] Confirm the Supabase function is ACTIVE, version 8, with manual server-side auth checks in place and the correct production origins.
+- [x] Deploy the current JRILICENSE `main` commit to the existing Vercel production project without changing the canonical domain.
+- [x] Confirm `/auth/`, `/auth/auth.js`, `/auth/callback/` and `/auth/callback/callback.js` return HTTP 200 over HTTPS.
+- [x] Confirm the authentication routes send `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY` and the restrictive Content Security Policy from `vercel.json`.
+- [x] Confirm the sign-in page has no password field or independent sign-up form and links to the official JagX Connect authentication page.
+- [x] Confirm the Supabase function is ACTIVE, version 8, with manual server-side auth checks in place and the correct production origins.
+
+## Production static smoke-test record — 30 December 2026
+
+- Existing Vercel project only; canonical production domain unchanged.
+- Deployment state: `READY`; Vercel build completed successfully from GitHub `main`.
+- `GET /`, `/auth/`, `/auth/auth.js`, `/auth/callback/`, `/auth/callback/callback.js`, `/robots.txt` and `/sitemap.xml`: HTTP 200.
+- Both auth HTML routes: `Cache-Control: no-store`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, configured Content Security Policy and `noindex,nofollow` meta directive.
+- Sign-in HTML contains no JRILICENSE password field or separate JRILICENSE sign-up form; the identity action sends the user to JagX Connect.
+- The production JagX Connect web bundle includes the SSO handoff helper, auth-page handoff transaction, and contact-phone completion resume code. The currently deployed app commit is two commits behind `main`, but the intervening commits affect only backend documentation and a migration file; no additional web UI changes are pending in those commits.
+
+These are static deployment and asset checks only. They do not establish that a person can complete sign-in with email/password, Google, email confirmation or a new account, and they do not replace the browser tests below.
 
 ## Positive end-to-end tests
 
