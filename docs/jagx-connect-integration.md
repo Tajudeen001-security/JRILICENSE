@@ -1,6 +1,6 @@
 # JRILICENSE × JagX Connect integration architecture
 
-**Status:** JagX Connect draft-workspace backend and single-use PKCE SSO API deployed; the static JRILICENSE sign-in/callback UI is committed but still needs production hosting deployment and browser end-to-end validation.
+**Status:** JagX Connect draft-workspace backend and single-use PKCE SSO API deployed; the JRILICENSE sign-in/callback UI is deployed to the existing production Vercel project. Static HTTP smoke checks passed on 30 December 2026; interactive browser end-to-end validation remains pending.
 
 ## Product decision
 
