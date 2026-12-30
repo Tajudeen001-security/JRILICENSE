@@ -38,6 +38,27 @@
     .provider{margin-top:18px;border:1px solid #3b4650;border-radius:13px;padding:14px;background:#0b1117}.provider small{display:block;color:var(--muted);font:10px DM Mono,monospace;letter-spacing:.12em}.provider strong{display:block;margin-top:4px;color:var(--gold2);font-size:14px}
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}.stat{background:#0b1117;border:1px solid #303b44;border-radius:12px;padding:12px}.stat strong{display:block;font-size:24px;letter-spacing:-.05em}.stat span{display:block;margin-top:3px;color:var(--muted);font-size:10px;line-height:1.4}
     .draft-note{margin-top:16px;padding:13px 14px;background:#241e14;border:1px solid #685333;border-radius:11px;color:#e4d2a8;font-size:11px;line-height:1.65}
+    .website-tool{margin-top:18px;padding:18px;border:1px solid #34414a;border-radius:16px;background:#0b1117}
+    .website-tool-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .website-tool h3{font-size:18px;margin:7px 0 0}
+    .website-domain-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+    .website-domain-row button{width:auto;min-width:92px;margin-top:0}
+    .website-step{margin-top:14px;padding:14px;border:1px solid #34414a;border-radius:12px;background:#101820}
+    .website-step p{color:#aab7bf;font-size:12px;margin:6px 0 10px}
+    .website-step button{margin-top:10px}
+    .website-step select{width:100%;height:46px;padding:0 12px;border-radius:10px;background:#080d12;color:#fff;border:1px solid #39454d}
+    .dns-record{margin-top:8px;padding:9px 10px;border-radius:9px;background:#080d12;overflow-wrap:anywhere}
+    .dns-record small{display:block;color:#8fa0aa;font:9px DM Mono,monospace;letter-spacing:.12em}
+    .dns-record code{display:block;color:#f1d6a1;font-size:11px;margin-top:4px}
+    .website-results{margin-top:14px;padding:14px;border:1px solid #34414a;border-radius:12px}
+    .website-check{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #253039;font-size:11px}
+    .website-check:last-child{border-bottom:0}
+    .website-check small{display:block;color:#9aaab4;margin-top:3px}
+    .website-history{margin-top:14px;font-size:11px;color:#adbac2}
+    .website-history-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #253039}
+    .website-links{display:flex;gap:14px;flex-wrap:wrap;font-size:12px}
+    .website-links a{color:#f1d6a1}
+
     .secondary{background:transparent;color:#e7d4ad;border:1px solid #8b754f;margin-top:11px}.secondary:hover{background:#d6b47718}
     .docs{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:11px}
     footer{border-top:1px solid var(--line);padding-top:18px;color:#80919c;font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -98,6 +119,50 @@
           <div class="stat"><strong id="product-count">—</strong><span>Product drafts</span></div>
           <div class="stat"><strong id="application-count">—</strong><span>Assessment drafts</span></div>
         </div>
+        <section class="website-tool">
+          <div class="website-tool-head">
+            <div><div class="eyebrow">WEBSITE ASSESSMENT</div><h3>Scan and submit a website</h3></div>
+            <span class="pill">3,000 JagX Coins</span>
+          </div>
+          <p class="card-intro">Prove you control the domain, run a limited public HTTPS configuration check, then submit the assessment request. Payment does not guarantee approval or create a certificate.</p>
+          <label for="website-domain">Website domain</label>
+          <div class="website-domain-row">
+            <input id="website-domain" type="text" inputmode="url" autocomplete="url" placeholder="example.com">
+            <button id="website-start-button" type="button">Start</button>
+          </div>
+          <div id="website-message" class="message info">No website scan started yet.</div>
+          <div id="website-dns-panel" class="website-step hidden">
+            <strong>1. Verify domain ownership</strong>
+            <p>Add this TXT record in your domain's DNS settings. Do not add it as a CNAME or A record.</p>
+            <div class="dns-record"><small>RECORD TYPE</small><strong>TXT</strong></div>
+            <div class="dns-record"><small>HOST / NAME</small><code id="website-dns-name"></code></div>
+            <div class="dns-record"><small>VALUE</small><code id="website-dns-value"></code></div>
+            <button id="website-verify-button" class="secondary" type="button">Verify DNS ownership</button>
+          </div>
+          <div id="website-scan-panel" class="website-step hidden">
+            <strong>2. Run baseline scan</strong>
+            <p>The scanner checks public HTTPS reachability and selected response headers. It does not perform penetration testing or exploit attempts.</p>
+            <button id="website-scan-button" type="button">Run website scan</button>
+          </div>
+          <div id="website-results" class="website-results hidden"></div>
+          <div id="website-submit-panel" class="website-step hidden">
+            <strong>3. Submit assessment request</strong>
+            <label for="website-owner-type">Website owner type</label>
+            <select id="website-owner-type"><option value="company">Company / organisation</option><option value="individual">Individual</option></select>
+            <label for="website-owner-name">Legal owner name</label>
+            <input id="website-owner-name" type="text" maxlength="180" placeholder="Name of the website owner">
+            <label for="website-country">Registration country (optional ISO code)</label>
+            <input id="website-country" type="text" maxlength="2" placeholder="NG">
+            <button id="website-submit-button" type="button">Submit assessment · 3,000 JagX Coins</button>
+            <p class="foot">The fee is charged once per website request. The PDF is an assessment report, not a licence certificate.</p>
+          </div>
+          <div id="website-report-panel" class="website-step hidden">
+            <strong>Assessment report ready</strong>
+            <p id="website-report-message"></p>
+            <div class="website-links"><a id="website-report-link" target="_blank" rel="noopener noreferrer">Open PDF report ↗</a><a id="website-verify-link" target="_blank" rel="noopener noreferrer">Public verification record ↗</a></div>
+          </div>
+          <div id="website-history" class="website-history"></div>
+        </section>
         <div id="workspace-message" class="message info">Your private preparation workspace is connected.</div>
         <div class="draft-note">These are preparation drafts only. Formal assessment submissions, evidence intake, independent review and certificate issuance are not open. JRILICENSE certificate issuance remains disabled.</div>
         <button id="refresh-button" type="button">Refresh my workspace</button>
