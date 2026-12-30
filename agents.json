@@ -55,12 +55,17 @@
       "public_certificate_verification"
     ],
     "sso_api_operational": true,
-    "sso_status": "api_version_8_and_database_deployed_web_signin_and_callback_source_committed_pending_production_deployment_and_browser_end_to_end_validation",
+    "sso_status": "api_database_and_web_signin_callback_ui_deployed_production_static_http_checks_passed_interactive_browser_end_to_end_validation_pending",
     "sso_protocol": "single_use_pkce_handoff_with_60_second_code_and_15_minute_jrilicense_only_portal_session",
     "native_external_browser_requires_own_signin": true,
     "portal_session_token_in_jagx_url": false,
     "sso_api_version": 8,
-    "exchange_rate_limit": "20 attempts per minute per HMAC-SHA-256 keyed network fingerprint; raw IP addresses are not stored"
+    "exchange_rate_limit": "20 attempts per minute per HMAC-SHA-256 keyed network fingerprint; raw IP addresses are not stored",
+    "sso_ui_deployed": true,
+    "sso_static_smoke_tests_passed": true,
+    "sso_browser_end_to_end_validated": false,
+    "sso_production_deployment_id": "dpl_BghBcC4FnQEfkwG3rQkGk7q2dFXL",
+    "sso_production_commit": "115c4ec778559817fc86513915b844e5ff090919"
   },
   "trust_boundaries": {
     "government_endorsement_claimed": false,
@@ -87,7 +92,7 @@
     "Do not attempt to access private applicant records, credentials, authenticated routes or restricted APIs.",
     "Use primary-source links and explicitly state uncertainty when information cannot be verified."
   ],
-  "last_reviewed": "2026-12-29",
+  "last_reviewed": "2026-12-30",
   "standards_2027": {
     "status": "draft_for_public_consultation",
     "proposed_application_date": "2027-01-01",
