@@ -9,6 +9,10 @@
 **Production commit:** `115c4ec778559817fc86513915b844e5ff090919`  
 **Canonical origin:** `https://jrilicense-intelligence.vercel.app/`
 
+**JagX redirect-guard fix:** JagX Connect production deployment `dpl_GYXX76mcWRg4j9dKUtgmT4SwZGEZ`  \
+**JagX commit:** `2d8b424278b41ce7982a228166fb3bf7604f23c3`  \
+**Fix:** The AuthContext now preserves a valid JRILICENSE handoff (from the incoming fragment or tab session storage) rather than redirecting an already-authenticated user to the feed. The deployed production bundle was fetched and checked for the new handoff guard.
+
 This checklist is an acceptance plan. A checked item must have a real test result recorded by a maintainer; source review or a successful SQL transaction is not a browser end-to-end test.
 
 ## Before browser testing
@@ -34,6 +38,7 @@ These are static deployment and asset checks only. They do not establish that a 
 
 Use dedicated test accounts, not customer accounts.
 
+- [ ] Already-signed-in JagX Connect account: start at JRILICENSE; the normal authenticated-user feed redirect must not interrupt the pending handoff; return through the callback and see only that account's private drafts.
 - [ ] Existing JagX Connect email/password account: start at JRILICENSE, authenticate at JagX Connect, return through the callback and see only that account's private drafts.
 - [ ] Existing JagX Connect Google account: complete Google sign-in on JagX Connect and return to the same JRILICENSE account.
 - [ ] New JagX Connect account: start sign-up from the handoff, complete email confirmation, then reach the JRILICENSE workspace without creating a separate JRILICENSE password.
