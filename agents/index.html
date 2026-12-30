@@ -101,7 +101,7 @@
       <div class="eyebrow">02 / Current implementation</div>
       <h2>What is implemented today</h2>
       <p>The JagX Connect backend contains an isolated private JRILICENSE data foundation. A JWT-protected API derives the user identity from the verified JagX Connect session. Signed-in users can prepare an individual or company applicant workspace, product drafts and assessment drafts using their existing JagX Connect account.</p>
-      <p>These records are preparation drafts only. They are not formal submissions, do not start an assessment and do not create a certification claim. Evidence intake, laboratory onboarding, reviewer decisions and public certificate verification are not yet live. The single-use PKCE SSO API and database exchange are deployed; the public sign-in/callback UI is source-committed but awaits production website deployment and browser end-to-end validation.</p>
+      <p>These records are preparation drafts only. They are not formal submissions, do not start an assessment and do not create a certification claim. Evidence intake, laboratory onboarding, reviewer decisions and public certificate verification are not yet live. The single-use PKCE SSO API, database exchange and public sign-in/callback UI are deployed. The routes, assets and security headers passed HTTP smoke checks on 30 December 2026; interactive browser end-to-end validation remains pending.</p>
       <ul>
         <li>Private applicant, product and assessment draft records are separated from the existing JagX Connect product data.</li>
         <li>JRILICENSE data tables have row-level security enabled and forced.</li>
@@ -115,7 +115,7 @@
       <div class="eyebrow">03 / Relationship with JagX Connect</div>
       <h2>One identity, separate responsibilities</h2>
       <p>JagX Connect provides the signed-in user identity and session for the in-app JRILICENSE workspace. JRILICENSE is responsible for its own assurance applications, evidence, laboratory records, assessment assignments, findings, decisions, appeals, complaints, certificates and audit trail as those capabilities are developed.</p>
-      <p>Users reach the preparation workspace from JagX Connect. The separate-origin PKCE SSO API/database is deployed, but its public website sign-in/callback UI is not yet confirmed in production. The exchange uses a short-lived, JRILICENSE-only portal session; native app users opening the web portal may need to authenticate in the system browser. No JagX access or refresh token should be placed in a URL or exposed to a third-party agent.</p>
+      <p>Users reach the preparation workspace from JagX Connect. The separate-origin PKCE SSO API/database is deployed, but its public website sign-in/callback UI is deployed; static HTTP checks pass, while interactive browser end-to-end validation remains pending. The exchange uses a short-lived, JRILICENSE-only portal session; native app users opening the web portal may need to authenticate in the system browser. No JagX access or refresh token should be placed in a URL or exposed to a third-party agent.</p>
       <div class="link-grid">
         <a class="link-card" href="https://www.jagx-buddy-connect.name.ng/jrilicense"><small>AUTHENTICATED APP</small>Open JRILICENSE inside JagX Connect ↗</a>
         <a class="link-card" href="https://github.com/Tajudeen001-security/jagx-connect-mobile"><small>INTEGRATION SOURCE</small>JagX Connect repository ↗</a>
